@@ -42,6 +42,10 @@ textarea{min-height:220px;font-family:monospace;line-height:1.5;resize:vertical}
 details{margin-top:15px}
 summary{color:#f3c623;cursor:pointer;padding:10px 0;font-weight:bold}
 .footer{text-align:center}
+.progress-track{height:12px;background:#101827;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-bar{height:100%;width:0;background:#26c281;transition:width .2s}
+.upload-info{font-size:12px;color:#cbd5e1}
+.file-button{display:block;text-align:center;background:#26c281;color:#111;border-radius:9px;padding:14px;margin:5px 0;font-weight:bold;cursor:pointer}
 @media(max-width:420px){
  body{padding:9px}
  .panel{padding:12px}
@@ -93,12 +97,45 @@ Videolar bitince baştan tekrar oynat
 </div>
 
 <div class="panel">
-<h2>3. Grafiksel Yayın Listesi</h2>
-<p class="small">Videolarınızı buradan yönetin. Her video için ad, dosya adresi ve yayın türünü belirleyebilirsiniz.</p>
+<h2>3. Telefon Hafızasından Video Ekle</h2>
+
+<p class="small">
+Telefonunuzdaki video dosyasını seçin. Seçilen video GitHub deposundaki videos klasörüne yüklenir. Yükleme tamamlanınca video adresi yayın listesine otomatik eklenir.
+</p>
+
+<input
+ id="videoPicker"
+ type="file"
+ accept="video/mp4,video/webm,video/quicktime,video/x-m4v,.mp4,.webm,.mov,.m4v"
+ class="hidden"
+ onchange="uploadSelectedVideo(event)"
+>
+
+<label for="videoPicker" class="file-button" id="fileButton">
+<icon-placeholder></icon-placeholder>
+TELEFONDAN VİDEO SEÇ
+</label>
+
+<div id="uploadArea" class="hidden">
+<div class="upload-info" id="uploadInfo">Yükleme hazırlanıyor...</div>
+<div class="progress-track">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</div>
+
+<p class="small">
+İlk sürümde video başına en fazla 20 MB. MP4 ve WEBM tercih edin. Video dosyası GitHub deposuna yüklenir; telefonun geçici dosya adresi kullanılmaz.
+</p>
+</div>
+
+<div class="panel">
+<h2>4. Grafiksel Yayın Listesi</h2>
+
+<p class="small">Videolarınızın sırasını, adreslerini ve yayın durumlarını buradan yönetin.</p>
 
 <div class="toolbar">
 <button class="blue" onclick="loadPlaylist()">YAYIN LİSTESİNİ YÜKLE</button>
-<button class="green" onclick="addVideo()">+ VİDEO EKLE</button>
+<button class="gray" onclick="addManualVideo()">+ MANUEL VİDEO EKLE</button>
 </div>
 
 <div id="videoList">
@@ -109,20 +146,20 @@ Videolar bitince baştan tekrar oynat
 
 <details>
 <summary>Gelişmiş JSON düzenleyici</summary>
-<p class="small">İstersen yayın listesinin ham JSON içeriğini buradan düzenleyebilirsin. Düzenledikten sonra JSON'DAN UYGULA düğmesine bas.</p>
-<textarea id="playlist" spellcheck="false" placeholder="Yayın listesi burada görünecek."></textarea>
+<p class="small">Yayın listesinin ham JSON içeriğini buradan düzenleyebilirsiniz.</p>
+<textarea id="playlist" spellcheck="false"></textarea>
 <button class="blue" onclick="applyJson()">JSON'DAN UYGULA</button>
 </details>
 </div>
 
 <div class="panel">
-<h2>4. ELİS TV Yayını</h2>
+<h2>5. ELİS TV Yayını</h2>
 <button class="primary" onclick="window.open('./yayin.html','_blank')">ELİS TV'Yİ AÇ</button>
 <button class="gray" onclick="window.open('./','_blank')">ANA SAYFAYI AÇ</button>
 </div>
 
 <div class="panel">
-<h2>5. Sistem Bilgisi</h2>
+<h2>6. Sistem Bilgisi</h2>
 <div class="status" id="system">Cloudflare Worker kontrol ediliyor...</div>
 </div>
 
@@ -131,6 +168,7 @@ Videolar bitince baştan tekrar oynat
 
 <script>
 const API="https://elis-tv-auth.elisshadingsystems.workers.dev";
+const MAX_VIDEO_BYTES=20*1024*1024;
 
 let session=localStorage.getItem("elis_tv_session")||"";
 let sha="";
@@ -138,6 +176,7 @@ let pollId="";
 let verificationUrl="https://github.com/login/device";
 let pollTimer=null;
 let polling=false;
+let uploading=false;
 
 let playlistData={
  channel:"ELİS TV",
@@ -169,6 +208,7 @@ async function checkWorker(){
  try{
   const r=await fetch(API+"/");
   const d=await r.json();
+
   document.getElementById("system").textContent=
    "Cloudflare Worker: "+d.status+
    "\nServis: "+d.service+
@@ -207,7 +247,7 @@ async function startLogin(){
   document.getElementById("userCode").textContent=d.user_code;
   document.getElementById("deviceArea").classList.remove("hidden");
 
-  status("GitHub doğrulaması bekleniyor. Kodu GitHub sayfasına girin.");
+  status("GitHub doğrulaması bekleniyor.");
   beginPolling(Number(d.interval)||5);
 
  }catch(e){
@@ -255,7 +295,7 @@ function beginPolling(seconds){
     d.status==="access_denied"
    ){
     polling=false;
-    status("GitHub doğrulaması sona erdi veya reddedildi. Yeniden giriş yapın.");
+    status("GitHub doğrulaması sona erdi veya reddedildi.");
     document.getElementById("loginBtn").disabled=false;
     return;
    }
@@ -285,6 +325,15 @@ function syncJson(){
   JSON.stringify(playlistData,null,2);
 }
 
+function makeButton(label,color,callback){
+ const btn=document.createElement("button");
+ btn.type="button";
+ btn.className=color;
+ btn.textContent=label;
+ btn.addEventListener("click",callback);
+ return btn;
+}
+
 function renderVideos(){
  const area=document.getElementById("videoList");
  area.innerHTML="";
@@ -294,7 +343,8 @@ function renderVideos(){
  }
 
  if(playlistData.videos.length===0){
-  area.innerHTML='<div class="empty">Henüz video eklenmedi.<br>Başlamak için VİDEO EKLE düğmesine basın.</div>';
+  area.innerHTML=
+   '<div class="empty">Henüz video eklenmedi.</div>';
   syncJson();
   return;
  }
@@ -303,60 +353,58 @@ function renderVideos(){
   const card=document.createElement("div");
   card.className="video-card";
 
-  const head=document.createElement("div");
-  head.className="video-head";
-
   const title=document.createElement("div");
   title.className="video-title";
   title.textContent=(index+1)+". "+(video.name||"İsimsiz video");
-
-  head.appendChild(title);
-  card.appendChild(head);
+  card.appendChild(title);
 
   const nameLabel=document.createElement("label");
   nameLabel.className="field-label";
   nameLabel.textContent="Video adı";
+  card.appendChild(nameLabel);
 
   const name=document.createElement("input");
   name.value=video.name||"";
-  name.placeholder="Örnek: ELİS Pergola Tanıtım";
+  name.placeholder="Video adı";
+
   name.addEventListener("input",()=>{
    video.name=name.value;
    title.textContent=(index+1)+". "+(video.name||"İsimsiz video");
    syncJson();
   });
 
-  card.appendChild(nameLabel);
   card.appendChild(name);
 
   const urlLabel=document.createElement("label");
   urlLabel.className="field-label";
   urlLabel.textContent="Video adresi";
+  card.appendChild(urlLabel);
 
   const url=document.createElement("input");
   url.value=video.url||"";
-  url.placeholder="./video.mp4 veya tam video bağlantısı";
+  url.placeholder="Video bağlantısı";
+
   url.addEventListener("input",()=>{
    video.url=url.value;
    syncJson();
   });
 
-  card.appendChild(urlLabel);
   card.appendChild(url);
 
   const typeLabel=document.createElement("label");
   typeLabel.className="field-label";
   typeLabel.textContent="Video türü";
+  card.appendChild(typeLabel);
 
   const type=document.createElement("select");
 
   [
-   {value:"mp4",label:"MP4 Video"},
+   {value:"mp4",label:"MP4 / WEBM Video"},
    {value:"hls",label:"HLS Yayını"}
-  ].forEach(optionData=>{
+  ].forEach(item=>{
    const option=document.createElement("option");
-   option.value=optionData.value;
-   option.textContent=optionData.label;
+   option.value=item.value;
+   option.textContent=item.label;
    type.appendChild(option);
   });
 
@@ -367,7 +415,6 @@ function renderVideos(){
    syncJson();
   });
 
-  card.appendChild(typeLabel);
   card.appendChild(type);
 
   const enabledLabel=document.createElement("label");
@@ -392,35 +439,32 @@ function renderVideos(){
   const actions=document.createElement("div");
   actions.className="video-actions";
 
-  const up=makeButton("↑ Yukarı","blue",()=>{
+  actions.appendChild(makeButton("↑ Yukarı","blue",()=>{
    if(index>0){
     const temp=playlistData.videos[index-1];
     playlistData.videos[index-1]=playlistData.videos[index];
     playlistData.videos[index]=temp;
     renderVideos();
    }
-  });
+  }));
 
-  const down=makeButton("↓ Aşağı","blue",()=>{
+  actions.appendChild(makeButton("↓ Aşağı","blue",()=>{
    if(index<playlistData.videos.length-1){
     const temp=playlistData.videos[index+1];
     playlistData.videos[index+1]=playlistData.videos[index];
     playlistData.videos[index]=temp;
     renderVideos();
    }
-  });
+  }));
 
-  const remove=makeButton("SİL","red",()=>{
+  actions.appendChild(makeButton("SİL","red",()=>{
    if(confirm("Bu videoyu yayın listesinden silmek istiyor musunuz?")){
     playlistData.videos.splice(index,1);
     renderVideos();
-    status("Video listeden silindi. Kalıcı olması için kaydetmelisiniz.");
+    status("Video listeden silindi. Kalıcı olması için kaydedin.");
    }
-  });
+  }));
 
-  actions.appendChild(up);
-  actions.appendChild(down);
-  actions.appendChild(remove);
   card.appendChild(actions);
   area.appendChild(card);
  });
@@ -428,16 +472,7 @@ function renderVideos(){
  syncJson();
 }
 
-function makeButton(label,color,callback){
- const btn=document.createElement("button");
- btn.type="button";
- btn.className=color;
- btn.textContent=label;
- btn.addEventListener("click",callback);
- return btn;
-}
-
-function addVideo(){
+function addManualVideo(){
  playlistData.videos.push({
   name:"Yeni Video",
   url:"",
@@ -446,7 +481,7 @@ function addVideo(){
  });
 
  renderVideos();
- status("Yeni video eklendi. Video bilgilerini doldurun.");
+ status("Manuel video eklendi. Adresini ve adını girin.");
 }
 
 function applyJson(){
@@ -466,11 +501,149 @@ function applyJson(){
    playlistData.repeat!==false;
 
   renderVideos();
-  status("JSON başarıyla uygulandı. Değişiklikleri kaydetmeyi unutmayın.");
+  status("JSON başarıyla uygulandı. Kaydetmeyi unutmayın.");
 
  }catch(e){
   status("JSON hatası: "+e.message);
  }
+}
+
+// TELEFON HAFIZASINDAN DOSYA SEÇİMİ VE YÜKLEME
+function uploadSelectedVideo(event){
+ const file=event.target.files&&event.target.files[0];
+
+ if(!file)return;
+
+ if(!session){
+  status("Önce GitHub ile giriş yapmalısınız.");
+  event.target.value="";
+  return;
+ }
+
+ if(uploading){
+  status("Başka bir video yüklemesi devam ediyor.");
+  event.target.value="";
+  return;
+ }
+
+ const extension=file.name.split(".").pop().toLowerCase();
+
+ if(!["mp4","webm","mov","m4v"].includes(extension)){
+  status("Desteklenmeyen dosya. MP4, WEBM, MOV veya M4V seçin.");
+  event.target.value="";
+  return;
+ }
+
+ if(file.size===0){
+  status("Seçilen dosya boş.");
+  event.target.value="";
+  return;
+ }
+
+ if(file.size>MAX_VIDEO_BYTES){
+  status("Video 20 MB sınırını aşıyor. Daha küçük bir video seçin.");
+  event.target.value="";
+  return;
+ }
+
+ uploading=true;
+
+ const area=document.getElementById("uploadArea");
+ const info=document.getElementById("uploadInfo");
+ const bar=document.getElementById("progressBar");
+ const fileButton=document.getElementById("fileButton");
+
+ area.classList.remove("hidden");
+ fileButton.style.pointerEvents="none";
+ fileButton.style.opacity=".5";
+
+ bar.style.width="0%";
+ info.textContent="Video okunuyor: "+file.name;
+
+ const reader=new FileReader();
+
+ reader.onprogress=function(e){
+  if(e.lengthComputable){
+   const percent=Math.round((e.loaded/e.total)*30);
+   bar.style.width=percent+"%";
+   info.textContent="Telefon hafızasından okunuyor: %"+Math.round(e.loaded/e.total*100);
+  }
+ };
+
+ reader.onerror=function(){
+  finishUpload();
+  status("Telefon dosyası okunamadı.");
+ };
+
+ reader.onload=async function(){
+  try{
+   const dataUrl=reader.result;
+   const base64=dataUrl.split(",")[1];
+
+   if(!base64){
+    throw new Error("Video verisi okunamadı.");
+   }
+
+   bar.style.width="35%";
+   info.textContent="Video GitHub'a gönderiliyor. Lütfen bekleyin...";
+
+   const response=await fetch(API+"/upload",{
+    method:"POST",
+    headers:headers(),
+    body:JSON.stringify({
+     filename:file.name,
+     size:file.size,
+     contentBase64:base64
+    })
+   });
+
+   const result=await response.json().catch(()=>({
+    error:"Sunucudan geçersiz yanıt alındı."
+   }));
+
+   if(!response.ok){
+    throw new Error(result.error||"Video yüklenemedi. HTTP "+response.status);
+   }
+
+   if(!result.url){
+    throw new Error("GitHub video adresi alınamadı.");
+   }
+
+   bar.style.width="100%";
+   info.textContent="Yükleme tamamlandı: "+file.name;
+
+   playlistData.videos.push({
+    name:file.name,
+    url:result.url,
+    type:"mp4",
+    enabled:true
+   });
+
+   renderVideos();
+
+   status(
+    "Video GitHub'a yüklendi ve yayın listesine eklendi.\n"+
+    "Dosya: "+file.name+
+    "\nAdres: "+result.url+
+    "\nŞimdi DEĞİŞİKLİKLERİ GITHUB'A KAYDET düğmesine basın."
+   );
+
+  }catch(e){
+   status("Video yükleme hatası: "+e.message);
+   info.textContent="Yükleme başarısız.";
+  }finally{
+   finishUpload();
+   event.target.value="";
+  }
+ };
+
+ reader.readAsDataURL(file);
+}
+
+function finishUpload(){
+ uploading=false;
+ document.getElementById("fileButton").style.pointerEvents="auto";
+ document.getElementById("fileButton").style.opacity="1";
 }
 
 async function loadPlaylist(){
@@ -517,6 +690,11 @@ async function loadPlaylist(){
 async function savePlaylist(){
  if(!session){
   status("Önce GitHub ile giriş yapmalısınız.");
+  return;
+ }
+
+ if(uploading){
+  status("Video yüklemesi bitmeden yayın listesini kaydedemezsiniz.");
   return;
  }
 
@@ -583,34 +761,4 @@ async function logout(){
  sha="";
 
  document.getElementById("playlist").value="";
- document.getElementById("videoList").innerHTML=
-  '<div class="empty">GitHub bağlantısı kurulduktan sonra yayın listesi burada görünecek.</div>';
-
- document.getElementById("deviceArea").classList.add("hidden");
- document.getElementById("loginBtn").disabled=false;
-
- showLogin();
- status("Güvenli çıkış yapıldı.");
-}
-
-document.getElementById("channelName").addEventListener("input",()=>{
- updateSettings();
- syncJson();
-});
-
-document.getElementById("repeatVideos").addEventListener("change",()=>{
- updateSettings();
- syncJson();
-});
-
-checkWorker();
-
-if(session){
- showConnected();
- loadPlaylist();
-}else{
- showLogin();
-}
-</script>
-</body>
-</html>
+ document.getElementById("videoList").in
