@@ -33,6 +33,14 @@
       "category": "Tanıtım",
       "description": "",
       "enabled": true
+    },
+    {
+      "name": "Tanıtım videosu",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1796929925802-18f87650-1000260946.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
     }
   ]
 }
