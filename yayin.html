@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELİS TV | Otomatik Yayın</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#101010;color:#fff;
+  font-family:Arial,sans-serif;text-align:center
+}
+header{
+  padding:20px 12px;
+  background:linear-gradient(120deg,#171717,#4b1010);
+  border-bottom:3px solid #d6ad36
+}
+h1{margin:0;color:#f1cf55;letter-spacing:3px}
+.sub{color:#ddd;margin-top:8px}
+main{max-width:950px;margin:auto;padding:16px}
+video{width:100%;background:#000;border:2px solid #d6ad36}
+button{
+  padding:13px 18px;margin:7px;border:0;
+  border-radius:7px;font-weight:bold;
+  background:#d6ad36;color:#171717
+}
+.status{padding:12px;color:#f1cf55}
+.panel{
+  background:#202020;padding:14px;
+  margin-top:15px;border-radius:8px
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>ELİS TV</h1>
+  <div class="sub">7/24 OTOMATİK YAYIN SİSTEMİ</div>
+</header>
+
+<main>
+  <div class="panel">
+    <video id="video" controls autoplay muted playsinline></video>
+    <button onclick="enableSound()">SESİ AÇ</button>
+    <button onclick="nextVideo()">SONRAKİ VİDEO</button>
+    <button onclick="playCurrent()">YENİDEN OYNAT</button>
+  </div>
+
+  <div class="panel">
+    <div id="status" class="status">Yayın hazırlanıyor...</div>
+    <div id="counter">Yayın listesi: 1 video</div>
+  </div>
+  <p>ELİS TV • ELİS OUTDOOR LIVING</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script>
+const playlist = [
+  {
+    name: "ELİS TV Test Yayını",
+    url: "./test-stream/elis-tv-test.m3u8"
+  }
+];
+
+let current = 0;
+let hls = null;
+
+const video = document.getElementById("video");
+const statusText = document.getElementById("status");
+
+function showStatus(text){
+  statusText.textContent = text;
+}
+
+function playCurrent(){
+  if(hls){
+    hls.destroy();
+    hls = null;
+  }
+
+  const item = playlist[current];
+  showStatus("YAYIN: " + item.name);
+
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+
+  if(video.canPlayType("application/vnd.apple.mpegurl")){
+    video.src = item.url;
+  }else if(Hls.isSupported()){
+    hls = new Hls();
+    hls.loadSource(item.url);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.ERROR, function(event,data){
+      if(data.fatal){
+        showStatus("Yayın hatası. Yeniden deneniyor...");
+        setTimeout(playCurrent,5000);
+      }
+    });
+  }else{
+    showStatus("Bu tarayıcı HLS oynatmayı desteklemiyor.");
+    return;
+  }
+
+  video.play().catch(()=>{
+    showStatus("Oynatmak için video üzerindeki PLAY düğmesine dokunun.");
+  });
+}
+
+function nextVideo(){
+  current = (current + 1) % playlist.length;
+  playCurrent();
+}
+
+function enableSound(){
+  video.muted = false;
+  video.play().catch(()=>{
+    showStatus("Sesi açmak için PLAY düğmesine dokunun.");
+  });
+}
+
+video.addEventListener("ended",nextVideo);
+
+video.addEventListener("playing",()=>{
+  showStatus("YAYIN AKTİF: " + playlist[current].name);
+});
+
+video.addEventListener("error",()=>{
+  showStatus("Video yüklenemedi. İnternet bağlantısını kontrol edin.");
+});
+
+document.getElementById("counter").textContent =
+  "Yayın listesi: " + playlist.length + " video";
+
+playCurrent();
+</script>
+</body>
+</html>
