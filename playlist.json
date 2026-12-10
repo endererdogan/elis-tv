@@ -6,13 +6,17 @@
       "name": "Elis Galatasaray maç izleme",
       "url": "https://endererdogan.github.io/elis-tv/videos/1796914492126-51f3d2c4-1000262505.mp4",
       "type": "mp4",
-      "enabled": true
+      "enabled": true,
+      "category": "Spor",
+      "description": "Yağmur dışarıda\nElis ile maç keyfi içerde yaşanır"
     },
     {
       "name": "ELİS Bioklimatik Pergola Tanıtım",
       "url": "./YouCut_20261203_161109447.mp4",
       "type": "mp4",
-      "enabled": true
+      "enabled": true,
+      "category": "Bodrum uygulamamız",
+      "description": "Kış bahçesi"
     }
   ]
 }
