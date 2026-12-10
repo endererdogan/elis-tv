@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELİS TV Yayın Testi</title>
+<body style="background:#111;color:white;font-family:Arial;text-align:center;padding:20px">
+<h2>ELİS TV - TEST YAYINI</h2>
+<video id="video" controls autoplay playsinline style="width:100%;max-width:850px"></video>
+<p>FFmpeg tarafından oluşturulan 30 saniyelik HLS test videosu.</p>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script>
+const video=document.getElementById('video');
+const src='./elis-tv-test.m3u8';
+if(video.canPlayType('application/vnd.apple.mpegurl')){
+  video.src=src;
+}else if(Hls.isSupported()){
+  const hls=new Hls();
+  hls.loadSource(src);
+  hls.attachMedia(video);
+}else{
+  document.body.insertAdjacentHTML('beforeend','<p>Bu tarayıcı HLS oynatmayı desteklemiyor.</p>');
+}
+</script>
+</body>
+</html>
