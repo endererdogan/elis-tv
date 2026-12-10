@@ -49,6 +49,14 @@
       "category": "Tanıtım",
       "description": "",
       "enabled": true
+    },
+    {
+      "name": "Montaj aşaması",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1796930030613-b4d7fdb0-1000258727.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
     }
   ]
 }
