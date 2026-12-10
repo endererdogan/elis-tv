@@ -1,21 +1,37 @@
+
 {
-  "name": "ELİS TV Yayın Yönetim Merkezi",
+  "id": "./yayin.html",
+  "name": "ELİS TV | Outdoor Living",
   "short_name": "ELİS TV",
-  "start_url": "./",
+  "description": "ELİS Bioklimatik Pergola ve ELİS Perde & Tente yayın kanalı.",
+  "start_url": "./yayin.html?source=installed-app",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0e13",
-  "theme_color": "#101319",
-  "description": "ELİS TV yayın yönetim paneli",
+  "display_override": [
+    "standalone",
+    "fullscreen",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#080b12",
+  "theme_color": "#080b12",
+  "categories": [
+    "entertainment",
+    "lifestyle"
+  ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
