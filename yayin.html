@@ -5,113 +5,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171717">
-
 <title>ELİS TV | Otomatik Yayın</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;background:#101010;color:white;
+  font-family:Arial,sans-serif;text-align:center
 }
-
-body {
-  margin: 0;
-  background: #101010;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  text-align: center;
+header{
+  padding:22px 12px;
+  background:linear-gradient(120deg,#171717,#4b1010);
+  border-bottom:3px solid #d6ad36
 }
-
-header {
-  padding: 22px 12px;
-  background: linear-gradient(120deg, #171717, #4b1010);
-  border-bottom: 3px solid #d6ad36;
+h1{margin:0;color:#f1cf55;letter-spacing:4px;font-size:34px}
+.sub{color:#ddd;margin-top:8px;font-size:13px;letter-spacing:2px}
+main{max-width:1000px;margin:auto;padding:16px}
+.panel{
+  background:#202020;padding:15px;margin-bottom:15px;
+  border:1px solid #393939;border-radius:10px
 }
-
-h1 {
-  margin: 0;
-  color: #f1cf55;
-  letter-spacing: 4px;
-  font-size: 34px;
+video{
+  display:block;width:100%;max-height:580px;
+  background:#000;border:2px solid #d6ad36;border-radius:6px
 }
-
-.sub {
-  color: #ddd;
-  margin-top: 9px;
-  font-size: 13px;
-  letter-spacing: 2px;
+.buttons{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:9px;margin-top:15px
 }
-
-main {
-  width: 100%;
-  max-width: 1000px;
-  margin: auto;
-  padding: 16px;
+button{
+  padding:13px 17px;border:0;border-radius:7px;
+  font-weight:bold;font-size:14px;
+  background:#d6ad36;color:#171717
 }
-
-.panel {
-  background: #202020;
-  padding: 15px;
-  margin-bottom: 15px;
-  border: 1px solid #393939;
-  border-radius: 10px;
-}
-
-video {
-  display: block;
-  width: 100%;
-  max-height: 580px;
-  background: #000;
-  border: 2px solid #d6ad36;
-  border-radius: 6px;
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 9px;
-  margin-top: 15px;
-}
-
-button {
-  padding: 13px 17px;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
-  font-size: 14px;
-  background: #d6ad36;
-  color: #171717;
-  cursor: pointer;
-}
-
-button:active {
-  transform: scale(.97);
-}
-
-.status {
-  color: #f1cf55;
-  font-weight: bold;
-  padding: 10px;
-  overflow-wrap: anywhere;
-}
-
-.info {
-  color: #ccc;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.live {
-  color: #55df80;
-  font-weight: bold;
-}
-
-footer {
-  padding: 20px;
-  color: #aaa;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
+.status{color:#f1cf55;font-weight:bold;padding:10px}
+.info{color:#ccc;font-size:13px;line-height:1.6}
+.live{color:#55df80;font-weight:bold}
+footer{padding:20px;color:#aaa;font-size:12px}
 </style>
 </head>
 
@@ -125,266 +55,156 @@ footer {
 
 <main>
 
-  <div class="panel">
+<div class="panel">
+  <video id="video" controls playsinline preload="auto" muted></video>
 
-    <video
-      id="video"
-      controls
-      autoplay
-      muted
-      playsinline
-      preload="auto">
-    </video>
-
-    <div class="buttons">
-
-      <button onclick="toggleSound()" id="soundButton">
-        SESİ AÇ
-      </button>
-
-      <button onclick="nextVideo()">
-        SONRAKİ VİDEO
-      </button>
-
-      <button onclick="playCurrent()">
-        YENİDEN OYNAT
-      </button>
-
-    </div>
-
+  <div class="buttons">
+    <button onclick="toggleSound()" id="soundButton">SESİ AÇ</button>
+    <button onclick="nextVideo()">SONRAKİ VİDEO</button>
+    <button onclick="playCurrent()">YENİDEN OYNAT</button>
   </div>
+</div>
 
-  <div class="panel">
-
-    <div class="status" id="status">
-      YAYIN HAZIRLANIYOR...
-    </div>
-
-    <div class="info" id="currentTitle">
-      Kanal açılıyor...
-    </div>
-
-    <div class="info" id="counter">
-      Yayın listesi hazırlanıyor...
-    </div>
-
-    <div class="info">
-      <span class="live">● SİSTEM HAZIR</span>
-    </div>
-
-  </div>
+<div class="panel">
+  <div class="status" id="status">YAYIN HAZIRLANIYOR...</div>
+  <div class="info" id="currentTitle"></div>
+  <div class="info" id="counter"></div>
+  <div class="info live">● ELİS TV OYNATICISI HAZIR</div>
+</div>
 
 </main>
 
 <footer>
-  ELİS TV • ELİS BIOKLİMATİK PERGOLA
-  <br>
-  ELİS PERDE & TENTE
+ELİS TV • ELİS BIOKLİMATİK PERGOLA<br>
+ELİS PERDE & TENTE
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 
 <script>
-
-// ===================================
-// ELİS TV YAYIN LİSTESİ
-// ===================================
-
 const playlist = [
-
   {
-    name: "ELİS Bioklimatik Pergola Tanıtım",
-    url: "./YouCut_20261203_161109447.mp4",
-    type: "mp4"
+    name:"ELİS Bioklimatik Pergola Tanıtım",
+    url:"./YouCut_20261203_161109447.mp4",
+    type:"mp4"
   },
-
   {
-    name: "ELİS TV HLS Test Yayını",
-    url: "./test-stream/elis-tv-test.m3u8",
-    type: "hls"
+    name:"ELİS TV HLS Test Yayını",
+    url:"./test-stream/elis-tv-test.m3u8",
+    type:"hls"
   }
-
 ];
 
-// ===================================
-// YAYIN MOTORU
-// ===================================
+let current=0;
+let hls=null;
+let changing=false;
 
-let current = 0;
-let hls = null;
-let retryTimer = null;
+const video=document.getElementById("video");
+const statusText=document.getElementById("status");
+const currentTitle=document.getElementById("currentTitle");
+const counter=document.getElementById("counter");
+const soundButton=document.getElementById("soundButton");
 
-const video = document.getElementById("video");
-const statusText = document.getElementById("status");
-const currentTitle = document.getElementById("currentTitle");
-const counter = document.getElementById("counter");
-const soundButton = document.getElementById("soundButton");
-
-function showStatus(message) {
-  statusText.textContent = message;
+function updateInfo(){
+  currentTitle.textContent="Şu anda: "+playlist[current].name;
+  counter.textContent="Yayın listesi: "+playlist.length+
+    " video | Video "+(current+1)+" / "+playlist.length;
 }
 
-function updateInformation() {
+function playCurrent(){
+  changing=true;
 
-  currentTitle.textContent =
-    "Şu anda: " + playlist[current].name;
-
-  counter.textContent =
-    "Yayın listesi: " + playlist.length +
-    " video | Video " + (current + 1) +
-    " / " + playlist.length;
-
-}
-
-// ===================================
-// VİDEO OYNATMA
-// ===================================
-
-function playCurrent() {
-
-  clearTimeout(retryTimer);
-
-  if (hls) {
+  if(hls){
     hls.destroy();
-    hls = null;
+    hls=null;
   }
-
-  const item = playlist[current];
 
   video.pause();
   video.removeAttribute("src");
   video.load();
 
-  updateInformation();
+  const item=playlist[current];
+  updateInfo();
+  statusText.textContent="VİDEO YÜKLENİYOR...";
 
-  showStatus("YAYIN YÜKLENİYOR...");
+  if(item.type==="mp4"){
+    video.src=item.url;
+    video.load();
+    changing=false;
+    video.play().catch(()=>{
+      statusText.textContent="OYNATMAK İÇİN PLAY DÜĞMESİNE DOKUNUN.";
+    });
+    return;
+  }
 
-  if (item.type === "hls") {
-
-    if (video.canPlayType("application/vnd.apple.mpegurl")) {
-
-      video.src = item.url;
-
-    } else if (Hls.isSupported()) {
-
-      hls = new Hls({
-        enableWorker: true,
-        maxBufferLength: 30
+  if(item.type==="hls"){
+    if(video.canPlayType("application/vnd.apple.mpegurl")){
+      video.src=item.url;
+      video.load();
+      changing=false;
+      video.play().catch(()=>{
+        statusText.textContent="OYNATMAK İÇİN PLAY DÜĞMESİNE DOKUNUN.";
       });
+      return;
+    }
 
+    if(window.Hls && Hls.isSupported()){
+      hls=new Hls();
       hls.loadSource(item.url);
       hls.attachMedia(video);
 
-      hls.on(Hls.Events.ERROR, function(event, data) {
-
-        if (data.fatal) {
-
-          showStatus("HLS YAYIN HATASI. TEKRAR DENENİYOR...");
-
-          retryTimer = setTimeout(function() {
-            playCurrent();
-          }, 5000);
-
-        }
-
+      hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+        changing=false;
+        video.play().catch(()=>{
+          statusText.textContent="OYNATMAK İÇİN PLAY DÜĞMESİNE DOKUNUN.";
+        });
       });
 
-    } else {
-
-      showStatus("HLS OYNATMA DESTEKLENMİYOR.");
+      hls.on(Hls.Events.ERROR,(event,data)=>{
+        if(data.fatal){
+          statusText.textContent="HLS YAYIN HATASI.";
+        }
+      });
       return;
-
     }
-
-  } else {
-
-    video.src = item.url;
-
   }
 
-  video.play().catch(function() {
-
-    showStatus("OYNATMAK İÇİN PLAY DÜĞMESİNE DOKUNUN.");
-
-  });
-
+  changing=false;
+  statusText.textContent="BU VİDEO FORMATI DESTEKLENMİYOR.";
 }
 
-// ===================================
-// SONRAKİ VİDEO
-// ===================================
-
-function nextVideo() {
-
-  current++;
-
-  if (current >= playlist.length) {
-    current = 0;
-  }
-
+function nextVideo(){
+  if(changing)return;
+  current=(current+1)%playlist.length;
   playCurrent();
-
 }
 
-// ===================================
-// SES KONTROLÜ
-// ===================================
-
-function toggleSound() {
-
-  video.muted = !video.muted;
-
-  if (video.muted) {
-
-    soundButton.textContent = "SESİ AÇ";
-
-  } else {
-
-    soundButton.textContent = "SESİ KAPAT";
-
+function toggleSound(){
+  video.muted=!video.muted;
+  soundButton.textContent=video.muted?"SESİ AÇ":"SESİ KAPAT";
+  if(video.paused){
+    video.play().catch(()=>{});
   }
-
-  video.play().catch(function() {
-
-    showStatus("OYNATMAK İÇİN PLAY DÜĞMESİNE DOKUNUN.");
-
-  });
-
 }
 
-// ===================================
-// VİDEO OLAYLARI
-// ===================================
+video.addEventListener("playing",()=>{
+  statusText.textContent="● YAYIN AKTİF";
+});
 
-video.addEventListener("ended", function() {
-
-  showStatus("VİDEO TAMAMLANDI. SONRAKİ YAYINA GEÇİLİYOR...");
-
+video.addEventListener("ended",()=>{
   nextVideo();
-
 });
 
-video.addEventListener("playing", function() {
-
-  showStatus("● YAYIN AKTİF");
-
-  updateInformation();
-
+video.addEventListener("error",()=>{
+  if(!changing){
+    const e=video.error;
+    statusText.textContent="VİDEO HATASI: "+
+      (e ? "Kod "+e.code : "Bilinmeyen hata");
+  }
 });
 
-video.addEventListener("error", function() {
-
-  showStatus("VİDEO YÜKLENEMEDİ. DOSYA ADINI KONTROL EDİN.");
-
-});
-
-// ===================================
-// SİSTEMİ BAŞLAT
-// ===================================
-
-updateInformation();
+updateInfo();
 playCurrent();
-
 </script>
 
 </body>
