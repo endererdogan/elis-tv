@@ -1,0 +1,764 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>ELİS TV Yönetim Merkezi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif;padding:14px}
+.wrap{max-width:720px;margin:auto}
+header{text-align:center;padding:22px 10px}
+h1{color:#f3c623;margin:0;font-size:30px}
+.sub{color:#b8c3d5;margin-top:8px}
+.panel{background:#1c293b;border:1px solid #34445b;border-radius:14px;padding:16px;margin:14px 0}
+h2{font-size:18px;color:#f3c623;margin:0 0 13px}
+button{border:0;border-radius:9px;padding:12px 14px;font-size:14px;font-weight:bold;cursor:pointer;margin:4px 2px;color:#111}
+button:disabled{opacity:.5}
+.primary{background:#f3c623}
+.green{background:#26c281}
+.blue{background:#4da3ff}
+.red{background:#ed6868}
+.gray{background:#bac5d3}
+input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #52647c;background:#101827;color:white;font-size:14px;margin:6px 0}
+textarea{min-height:220px;font-family:monospace;line-height:1.5;resize:vertical}
+.status{padding:12px;border-radius:8px;background:#101827;color:#cbd5e1;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+.code{font-size:27px;color:#f3c623;font-weight:bold;letter-spacing:4px;text-align:center;padding:12px}
+.small{font-size:12px;color:#aab7c8;line-height:1.5}
+.hidden{display:none!important}
+.video-card{background:#101827;border:1px solid #40516a;border-radius:12px;padding:13px;margin:12px 0}
+.video-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.video-title{font-weight:bold;color:#f3c623;overflow-wrap:anywhere}
+.video-actions{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
+.video-actions button{flex:1;min-width:65px;padding:10px 7px;font-size:12px}
+.field-label{display:block;color:#b8c3d5;font-size:12px;margin-top:8px}
+.check-row{display:flex;align-items:center;gap:10px;margin:12px 0;color:#dce5f0}
+.check-row input{width:20px;height:20px;margin:0;accent-color:#26c281}
+.toolbar{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.toolbar button{flex:1}
+.empty{text-align:center;color:#aab7c8;padding:25px 8px;border:1px dashed #52647c;border-radius:10px}
+details{margin-top:15px}
+summary{color:#f3c623;cursor:pointer;padding:10px 0;font-weight:bold}
+.footer{text-align:center}
+.progress-track{height:12px;background:#101827;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-bar{height:100%;width:0;background:#26c281;transition:width .2s}
+.upload-info{font-size:12px;color:#cbd5e1}
+.file-button{display:block;text-align:center;background:#26c281;color:#111;border-radius:9px;padding:14px;margin:5px 0;font-weight:bold;cursor:pointer}
+@media(max-width:420px){
+ body{padding:9px}
+ .panel{padding:12px}
+ .video-actions button{min-width:58px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>ELİS TV</h1>
+<div class="sub">PROFESYONEL YAYIN YÖNETİM MERKEZİ</div>
+</header>
+
+<div class="panel">
+<h2>1. GitHub Güvenli Bağlantı</h2>
+
+<div id="loginArea">
+<p>Yayın listesini yönetmek için GitHub hesabınızı bağlayın.</p>
+<button class="primary" id="loginBtn" onclick="startLogin()">GITHUB İLE GİRİŞ YAP</button>
+
+<div id="deviceArea" class="hidden">
+<p>GitHub doğrulama kodunuz:</p>
+<div class="code" id="userCode"></div>
+<button class="blue" onclick="openVerification()">GITHUB DOĞRULAMA SAYFASINI AÇ</button>
+<p class="small">Açılan GitHub sayfasına yukarıdaki kodu girip yetkilendirmeyi onaylayın. Bu sayfaya geri dönün; bağlantı otomatik kontrol edilecektir.</p>
+</div>
+</div>
+
+<div id="connectedArea" class="hidden">
+<div class="status">GitHub bağlantısı başarılı.</div>
+<button class="red" onclick="logout()">GÜVENLİ ÇIKIŞ</button>
+</div>
+
+<div class="status" id="status">Bağlantı bekleniyor.</div>
+</div>
+
+<div class="panel">
+<h2>2. Kanal Ayarları</h2>
+
+<label class="field-label" for="channelName">Kanal adı</label>
+<input id="channelName" value="ELİS TV" placeholder="Kanal adı">
+
+<label class="check-row">
+<input type="checkbox" id="repeatVideos" checked>
+Videolar bitince baştan tekrar oynat
+</label>
+</div>
+
+<div class="panel">
+<h2>3. Telefon Hafızasından Video Ekle</h2>
+
+<p class="small">
+Telefonunuzdaki video dosyasını seçin. Seçilen video GitHub deposundaki videos klasörüne yüklenir. Yükleme tamamlanınca video adresi yayın listesine otomatik eklenir.
+</p>
+
+<input
+ id="videoPicker"
+ type="file"
+ accept="video/mp4,video/webm,video/quicktime,video/x-m4v,.mp4,.webm,.mov,.m4v"
+ class="hidden"
+ onchange="uploadSelectedVideo(event)"
+>
+
+<label for="videoPicker" class="file-button" id="fileButton">
+<icon-placeholder></icon-placeholder>
+TELEFONDAN VİDEO SEÇ
+</label>
+
+<div id="uploadArea" class="hidden">
+<div class="upload-info" id="uploadInfo">Yükleme hazırlanıyor...</div>
+<div class="progress-track">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</div>
+
+<p class="small">
+İlk sürümde video başına en fazla 20 MB. MP4 ve WEBM tercih edin. Video dosyası GitHub deposuna yüklenir; telefonun geçici dosya adresi kullanılmaz.
+</p>
+</div>
+
+<div class="panel">
+<h2>4. Grafiksel Yayın Listesi</h2>
+
+<p class="small">Videolarınızın sırasını, adreslerini ve yayın durumlarını buradan yönetin.</p>
+
+<div class="toolbar">
+<button class="blue" onclick="loadPlaylist()">YAYIN LİSTESİNİ YÜKLE</button>
+<button class="gray" onclick="addManualVideo()">+ MANUEL VİDEO EKLE</button>
+</div>
+
+<div id="videoList">
+<div class="empty">Önce GitHub bağlantısı kurup yayın listesini yükleyin.</div>
+</div>
+
+<button class="green" style="width:100%;margin-top:12px" onclick="savePlaylist()">DEĞİŞİKLİKLERİ GITHUB'A KAYDET</button>
+
+<details>
+<summary>Gelişmiş JSON düzenleyici</summary>
+<p class="small">Yayın listesinin ham JSON içeriğini buradan düzenleyebilirsiniz.</p>
+<textarea id="playlist" spellcheck="false"></textarea>
+<button class="blue" onclick="applyJson()">JSON'DAN UYGULA</button>
+</details>
+</div>
+
+<div class="panel">
+<h2>5. ELİS TV Yayını</h2>
+<button class="primary" onclick="window.open('./yayin.html','_blank')">ELİS TV'Yİ AÇ</button>
+<button class="gray" onclick="window.open('./','_blank')">ANA SAYFAYI AÇ</button>
+</div>
+
+<div class="panel">
+<h2>6. Sistem Bilgisi</h2>
+<div class="status" id="system">Cloudflare Worker kontrol ediliyor...</div>
+</div>
+
+<p class="small footer">ELİS TV • Yönetim ve Yayın Kontrol Sistemi</p>
+</div>
+
+<script>
+const API="https://elis-tv-auth.elisshadingsystems.workers.dev";
+const MAX_VIDEO_BYTES=20*1024*1024;
+
+let session=localStorage.getItem("elis_tv_session")||"";
+let sha="";
+let pollId="";
+let verificationUrl="https://github.com/login/device";
+let pollTimer=null;
+let polling=false;
+let uploading=false;
+
+let playlistData={
+ channel:"ELİS TV",
+ repeat:true,
+ videos:[]
+};
+
+function status(t){
+ document.getElementById("status").textContent=t;
+}
+
+function headers(){
+ return {
+  "Content-Type":"application/json",
+  "Authorization":"Bearer "+session
+ };
+}
+
+async function request(path,options={}){
+ const r=await fetch(API+path,options);
+ const data=await r.json().catch(()=>({
+  error:"Sunucudan geçersiz yanıt alındı."
+ }));
+ if(!r.ok)throw new Error(data.error||data.message||("HTTP "+r.status));
+ return data;
+}
+
+async function checkWorker(){
+ try{
+  const r=await fetch(API+"/");
+  const d=await r.json();
+
+  document.getElementById("system").textContent=
+   "Cloudflare Worker: "+d.status+
+   "\nServis: "+d.service+
+   "\nSürüm: "+d.version;
+ }catch(e){
+  document.getElementById("system").textContent=
+   "Worker bağlantısı kontrol edilemedi: "+e.message;
+ }
+}
+
+function showConnected(){
+ document.getElementById("loginArea").classList.add("hidden");
+ document.getElementById("connectedArea").classList.remove("hidden");
+}
+
+function showLogin(){
+ document.getElementById("loginArea").classList.remove("hidden");
+ document.getElementById("connectedArea").classList.add("hidden");
+}
+
+async function startLogin(){
+ const btn=document.getElementById("loginBtn");
+ btn.disabled=true;
+ status("GitHub bağlantısı başlatılıyor...");
+
+ try{
+  const d=await request("/auth/start",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:"{}"
+  });
+
+  pollId=d.poll_id;
+  verificationUrl=d.verification_uri||"https://github.com/login/device";
+
+  document.getElementById("userCode").textContent=d.user_code;
+  document.getElementById("deviceArea").classList.remove("hidden");
+
+  status("GitHub doğrulaması bekleniyor.");
+  beginPolling(Number(d.interval)||5);
+
+ }catch(e){
+  status("Giriş başlatılamadı: "+e.message);
+  btn.disabled=false;
+ }
+}
+
+function openVerification(){
+ window.open(verificationUrl,"_blank");
+}
+
+function beginPolling(seconds){
+ if(pollTimer)clearTimeout(pollTimer);
+ polling=true;
+
+ async function poll(){
+  if(!polling||!pollId)return;
+
+  try{
+   const d=await request("/auth/poll",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({poll_id:pollId})
+   });
+
+   if(d.status==="authorized"&&d.session){
+    polling=false;
+    session=d.session;
+    localStorage.setItem("elis_tv_session",session);
+
+    document.getElementById("deviceArea").classList.add("hidden");
+    document.getElementById("loginBtn").disabled=false;
+
+    showConnected();
+    status("GitHub bağlantısı başarılı. Yayın listesi yükleniyor...");
+    await loadPlaylist();
+    return;
+   }
+
+   if(
+    d.status==="expired"||
+    d.status==="expired_token"||
+    d.status==="denied"||
+    d.status==="access_denied"
+   ){
+    polling=false;
+    status("GitHub doğrulaması sona erdi veya reddedildi.");
+    document.getElementById("loginBtn").disabled=false;
+    return;
+   }
+
+   status("GitHub onayı bekleniyor...");
+
+  }catch(e){
+   status("Doğrulama kontrolü: "+e.message);
+  }
+
+  if(polling)pollTimer=setTimeout(poll,seconds*1000);
+ }
+
+ poll();
+}
+
+function updateSettings(){
+ playlistData.channel=
+  document.getElementById("channelName").value||"ELİS TV";
+
+ playlistData.repeat=
+  document.getElementById("repeatVideos").checked;
+}
+
+function syncJson(){
+ document.getElementById("playlist").value=
+  JSON.stringify(playlistData,null,2);
+}
+
+function makeButton(label,color,callback){
+ const btn=document.createElement("button");
+ btn.type="button";
+ btn.className=color;
+ btn.textContent=label;
+ btn.addEventListener("click",callback);
+ return btn;
+}
+
+function renderVideos(){
+ const area=document.getElementById("videoList");
+ area.innerHTML="";
+
+ if(!Array.isArray(playlistData.videos)){
+  playlistData.videos=[];
+ }
+
+ if(playlistData.videos.length===0){
+  area.innerHTML=
+   '<div class="empty">Henüz video eklenmedi.</div>';
+  syncJson();
+  return;
+ }
+
+ playlistData.videos.forEach((video,index)=>{
+  const card=document.createElement("div");
+  card.className="video-card";
+
+  const title=document.createElement("div");
+  title.className="video-title";
+  title.textContent=(index+1)+". "+(video.name||"İsimsiz video");
+  card.appendChild(title);
+
+  const nameLabel=document.createElement("label");
+  nameLabel.className="field-label";
+  nameLabel.textContent="Video adı";
+  card.appendChild(nameLabel);
+
+  const name=document.createElement("input");
+  name.value=video.name||"";
+  name.placeholder="Video adı";
+
+  name.addEventListener("input",()=>{
+   video.name=name.value;
+   title.textContent=(index+1)+". "+(video.name||"İsimsiz video");
+   syncJson();
+  });
+
+  card.appendChild(name);
+
+  const urlLabel=document.createElement("label");
+  urlLabel.className="field-label";
+  urlLabel.textContent="Video adresi";
+  card.appendChild(urlLabel);
+
+  const url=document.createElement("input");
+  url.value=video.url||"";
+  url.placeholder="Video bağlantısı";
+
+  url.addEventListener("input",()=>{
+   video.url=url.value;
+   syncJson();
+  });
+
+  card.appendChild(url);
+
+  const typeLabel=document.createElement("label");
+  typeLabel.className="field-label";
+  typeLabel.textContent="Video türü";
+  card.appendChild(typeLabel);
+
+  const type=document.createElement("select");
+
+  [
+   {value:"mp4",label:"MP4 / WEBM Video"},
+   {value:"hls",label:"HLS Yayını"}
+  ].forEach(item=>{
+   const option=document.createElement("option");
+   option.value=item.value;
+   option.textContent=item.label;
+   type.appendChild(option);
+  });
+
+  type.value=video.type==="hls"?"hls":"mp4";
+
+  type.addEventListener("change",()=>{
+   video.type=type.value;
+   syncJson();
+  });
+
+  card.appendChild(type);
+
+  const enabledLabel=document.createElement("label");
+  enabledLabel.className="check-row";
+
+  const enabled=document.createElement("input");
+  enabled.type="checkbox";
+  enabled.checked=video.enabled!==false;
+
+  const enabledText=document.createElement("span");
+  enabledText.textContent="Bu video yayında";
+
+  enabled.addEventListener("change",()=>{
+   video.enabled=enabled.checked;
+   syncJson();
+  });
+
+  enabledLabel.appendChild(enabled);
+  enabledLabel.appendChild(enabledText);
+  card.appendChild(enabledLabel);
+
+  const actions=document.createElement("div");
+  actions.className="video-actions";
+
+  actions.appendChild(makeButton("↑ Yukarı","blue",()=>{
+   if(index>0){
+    const temp=playlistData.videos[index-1];
+    playlistData.videos[index-1]=playlistData.videos[index];
+    playlistData.videos[index]=temp;
+    renderVideos();
+   }
+  }));
+
+  actions.appendChild(makeButton("↓ Aşağı","blue",()=>{
+   if(index<playlistData.videos.length-1){
+    const temp=playlistData.videos[index+1];
+    playlistData.videos[index+1]=playlistData.videos[index];
+    playlistData.videos[index]=temp;
+    renderVideos();
+   }
+  }));
+
+  actions.appendChild(makeButton("SİL","red",()=>{
+   if(confirm("Bu videoyu yayın listesinden silmek istiyor musunuz?")){
+    playlistData.videos.splice(index,1);
+    renderVideos();
+    status("Video listeden silindi. Kalıcı olması için kaydedin.");
+   }
+  }));
+
+  card.appendChild(actions);
+  area.appendChild(card);
+ });
+
+ syncJson();
+}
+
+function addManualVideo(){
+ playlistData.videos.push({
+  name:"Yeni Video",
+  url:"",
+  type:"mp4",
+  enabled:true
+ });
+
+ renderVideos();
+ status("Manuel video eklendi. Adresini ve adını girin.");
+}
+
+function applyJson(){
+ try{
+  const parsed=JSON.parse(document.getElementById("playlist").value);
+
+  if(!parsed||!Array.isArray(parsed.videos)){
+   throw new Error("videos alanı bir liste olmalıdır.");
+  }
+
+  playlistData=parsed;
+
+  document.getElementById("channelName").value=
+   playlistData.channel||"ELİS TV";
+
+  document.getElementById("repeatVideos").checked=
+   playlistData.repeat!==false;
+
+  renderVideos();
+  status("JSON başarıyla uygulandı. Kaydetmeyi unutmayın.");
+
+ }catch(e){
+  status("JSON hatası: "+e.message);
+ }
+}
+
+// TELEFON HAFIZASINDAN DOSYA SEÇİMİ VE YÜKLEME
+function uploadSelectedVideo(event){
+ const file=event.target.files&&event.target.files[0];
+
+ if(!file)return;
+
+ if(!session){
+  status("Önce GitHub ile giriş yapmalısınız.");
+  event.target.value="";
+  return;
+ }
+
+ if(uploading){
+  status("Başka bir video yüklemesi devam ediyor.");
+  event.target.value="";
+  return;
+ }
+
+ const extension=file.name.split(".").pop().toLowerCase();
+
+ if(!["mp4","webm","mov","m4v"].includes(extension)){
+  status("Desteklenmeyen dosya. MP4, WEBM, MOV veya M4V seçin.");
+  event.target.value="";
+  return;
+ }
+
+ if(file.size===0){
+  status("Seçilen dosya boş.");
+  event.target.value="";
+  return;
+ }
+
+ if(file.size>MAX_VIDEO_BYTES){
+  status("Video 20 MB sınırını aşıyor. Daha küçük bir video seçin.");
+  event.target.value="";
+  return;
+ }
+
+ uploading=true;
+
+ const area=document.getElementById("uploadArea");
+ const info=document.getElementById("uploadInfo");
+ const bar=document.getElementById("progressBar");
+ const fileButton=document.getElementById("fileButton");
+
+ area.classList.remove("hidden");
+ fileButton.style.pointerEvents="none";
+ fileButton.style.opacity=".5";
+
+ bar.style.width="0%";
+ info.textContent="Video okunuyor: "+file.name;
+
+ const reader=new FileReader();
+
+ reader.onprogress=function(e){
+  if(e.lengthComputable){
+   const percent=Math.round((e.loaded/e.total)*30);
+   bar.style.width=percent+"%";
+   info.textContent="Telefon hafızasından okunuyor: %"+Math.round(e.loaded/e.total*100);
+  }
+ };
+
+ reader.onerror=function(){
+  finishUpload();
+  status("Telefon dosyası okunamadı.");
+ };
+
+ reader.onload=async function(){
+  try{
+   const dataUrl=reader.result;
+   const base64=dataUrl.split(",")[1];
+
+   if(!base64){
+    throw new Error("Video verisi okunamadı.");
+   }
+
+   bar.style.width="35%";
+   info.textContent="Video GitHub'a gönderiliyor. Lütfen bekleyin...";
+
+   const response=await fetch(API+"/upload",{
+    method:"POST",
+    headers:headers(),
+    body:JSON.stringify({
+     filename:file.name,
+     size:file.size,
+     contentBase64:base64
+    })
+   });
+
+   const result=await response.json().catch(()=>({
+    error:"Sunucudan geçersiz yanıt alındı."
+   }));
+
+   if(!response.ok){
+    throw new Error(result.error||"Video yüklenemedi. HTTP "+response.status);
+   }
+
+   if(!result.url){
+    throw new Error("GitHub video adresi alınamadı.");
+   }
+
+   bar.style.width="100%";
+   info.textContent="Yükleme tamamlandı: "+file.name;
+
+   playlistData.videos.push({
+    name:file.name,
+    url:result.url,
+    type:"mp4",
+    enabled:true
+   });
+
+   renderVideos();
+
+   status(
+    "Video GitHub'a yüklendi ve yayın listesine eklendi.\n"+
+    "Dosya: "+file.name+
+    "\nAdres: "+result.url+
+    "\nŞimdi DEĞİŞİKLİKLERİ GITHUB'A KAYDET düğmesine basın."
+   );
+
+  }catch(e){
+   status("Video yükleme hatası: "+e.message);
+   info.textContent="Yükleme başarısız.";
+  }finally{
+   finishUpload();
+   event.target.value="";
+  }
+ };
+
+ reader.readAsDataURL(file);
+}
+
+function finishUpload(){
+ uploading=false;
+ document.getElementById("fileButton").style.pointerEvents="auto";
+ document.getElementById("fileButton").style.opacity="1";
+}
+
+async function loadPlaylist(){
+ if(!session){
+  status("Önce GitHub ile giriş yapmalısınız.");
+  return;
+ }
+
+ status("Yayın listesi GitHub'dan yükleniyor...");
+
+ try{
+  const d=await request("/playlist",{headers:headers()});
+  sha=d.sha||"";
+
+  let content=d.content;
+
+  if(typeof content!=="string"){
+   content=JSON.stringify(content,null,2);
+  }
+
+  const parsed=JSON.parse(content);
+
+  if(!parsed||!Array.isArray(parsed.videos)){
+   throw new Error("GitHub yayın listesinde videos alanı bulunamadı.");
+  }
+
+  playlistData=parsed;
+
+  document.getElementById("channelName").value=
+   playlistData.channel||"ELİS TV";
+
+  document.getElementById("repeatVideos").checked=
+   playlistData.repeat!==false;
+
+  renderVideos();
+
+  status("Yayın listesi başarıyla yüklendi. "+playlistData.videos.length+" video bulundu.");
+
+ }catch(e){
+  status("Yayın listesi yüklenemedi: "+e.message);
+ }
+}
+
+async function savePlaylist(){
+ if(!session){
+  status("Önce GitHub ile giriş yapmalısınız.");
+  return;
+ }
+
+ if(uploading){
+  status("Video yüklemesi bitmeden yayın listesini kaydedemezsiniz.");
+  return;
+ }
+
+ updateSettings();
+
+ for(let i=0;i<playlistData.videos.length;i++){
+  const video=playlistData.videos[i];
+
+  if(!video.name||!video.name.trim()){
+   status((i+1)+". videonun adı boş bırakılamaz.");
+   return;
+  }
+
+  if(!video.url||!video.url.trim()){
+   status((i+1)+". videonun video adresi boş bırakılamaz.");
+   return;
+  }
+
+  if(!["mp4","hls"].includes(video.type)){
+   status((i+1)+". videonun türü geçersiz.");
+   return;
+  }
+ }
+
+ const raw=JSON.stringify(playlistData,null,2);
+
+ status("Değişiklikler GitHub'a kaydediliyor...");
+
+ try{
+  const d=await request("/playlist",{
+   method:"PUT",
+   headers:headers(),
+   body:JSON.stringify({
+    content:raw,
+    sha:sha
+   })
+  });
+
+  sha=d.sha||sha;
+  syncJson();
+
+  status("Yayın listesi başarıyla GitHub'a kaydedildi.");
+
+ }catch(e){
+  status("Kaydetme başarısız: "+e.message);
+ }
+}
+
+async function logout(){
+ polling=false;
+
+ if(pollTimer)clearTimeout(pollTimer);
+
+ try{
+  await request("/auth/logout",{
+   method:"POST",
+   headers:headers(),
+   body:"{}"
+  });
+ }catch(e){}
+
+ session="";
+ localStorage.removeItem("elis_tv_session");
+ sha="";
+
+ document.getElementById("playlist").value="";
+ document.getElementById("videoList").in
