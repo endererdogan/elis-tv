@@ -17,6 +17,14 @@
       "enabled": true,
       "category": "Bodrum uygulamamız",
       "description": "Kış bahçesi"
+    },
+    {
+      "name": "Bodrum deniz manzaralı villa",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1796929714013-b23a4309-1000262274.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
     }
   ]
 }
