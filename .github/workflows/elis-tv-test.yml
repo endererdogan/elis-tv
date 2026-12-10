@@ -1,0 +1,75 @@
+
+name: ELIS TV - HLS Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  create-test-stream:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: FFmpeg kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: 30 saniyelik test yayını üret
+        run: |
+          mkdir -p test-stream
+          ffmpeg -y \
+            -f lavfi -i "testsrc2=size=1280x720:rate=25" \
+            -f lavfi -i "sine=frequency=1000:sample_rate=48000" \
+            -t 30 \
+            -c:v libx264 -preset ultrafast \
+            -pix_fmt yuv420p -g 50 \
+            -c:a aac -b:a 128k \
+            -f hls -hls_time 6 \
+            -hls_playlist_type vod \
+            -hls_segment_filename "test-stream/segment_%03d.ts" \
+            test-stream/elis-tv-test.m3u8
+
+      - name: Test oynatıcısını oluştur
+        run: |
+          cat > test-stream/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="tr">
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>ELİS TV Yayın Testi</title>
+          <body style="background:#111;color:white;font-family:Arial;text-align:center;padding:20px">
+          <h2>ELİS TV - TEST YAYINI</h2>
+          <video id="video" controls autoplay playsinline style="width:100%;max-width:850px"></video>
+          <p>FFmpeg tarafından oluşturulan 30 saniyelik HLS test videosu.</p>
+          <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+          <script>
+          const video=document.getElementById('video');
+          const src='./elis-tv-test.m3u8';
+          if(video.canPlayType('application/vnd.apple.mpegurl')){
+            video.src=src;
+          }else if(Hls.isSupported()){
+            const hls=new Hls();
+            hls.loadSource(src);
+            hls.attachMedia(video);
+          }else{
+            document.body.insertAdjacentHTML('beforeend','<p>Bu tarayıcı HLS oynatmayı desteklemiyor.</p>');
+          }
+          </script>
+          </body>
+          </html>
+          EOF
+
+      - name: Test dosyalarını depoya kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test-stream
+          git commit -m "ELIS TV HLS test stream" || echo "Yeni değişiklik yok"
+          git push
+          
