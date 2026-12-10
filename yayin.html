@@ -5,96 +5,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171717">
-<title>ELİS TV | Otomatik Yayın</title>
-
+<title>ELİS TV | Televizyon Kanalı</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;background:#101010;color:white;
-  font-family:Arial,sans-serif;text-align:center
-}
-header{
-  padding:22px 12px;
-  background:linear-gradient(120deg,#171717,#4b1010);
-  border-bottom:3px solid #d6ad36
-}
+body{margin:0;background:#101010;color:#fff;font-family:Arial;text-align:center}
+header{padding:22px;background:linear-gradient(120deg,#171717,#4b1010);border-bottom:3px solid #d6ad36}
 h1{margin:0;color:#f1cf55;letter-spacing:4px;font-size:34px}
 .sub{color:#ddd;margin-top:8px;font-size:13px;letter-spacing:2px}
-main{max-width:1000px;margin:auto;padding:16px}
-.panel{
-  background:#202020;padding:15px;margin-bottom:15px;
-  border:1px solid #393939;border-radius:10px
-}
-video{
-  display:block;width:100%;max-height:580px;
-  background:#000;border:2px solid #d6ad36;border-radius:6px
-}
-.buttons{
-  display:flex;flex-wrap:wrap;justify-content:center;
-  gap:9px;margin-top:15px
-}
-button{
-  padding:13px 17px;border:0;border-radius:7px;
-  font-weight:bold;font-size:14px;
-  background:#d6ad36;color:#171717
-}
+main{max-width:1000px;margin:auto;padding:15px}
+.panel{background:#202020;padding:15px;margin-bottom:15px;border:1px solid #393939;border-radius:10px}
+video{width:100%;max-height:580px;background:#000;border:2px solid #d6ad36;border-radius:6px}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:14px}
+button{padding:13px 17px;border:0;border-radius:7px;background:#d6ad36;color:#171717;font-weight:bold}
 .status{color:#f1cf55;font-weight:bold;padding:10px}
-.info{color:#ccc;font-size:13px;line-height:1.6}
-.live{color:#55df80;font-weight:bold}
+.info{color:#ccc;font-size:13px;line-height:1.7}
+.live{color:#55df80}
 footer{padding:20px;color:#aaa;font-size:12px}
 </style>
 </head>
-
 <body>
-
 <header>
-  <h1>ELİS TV</h1>
-  <div class="sub">ELİS OUTDOOR LIVING</div>
-  <div class="sub">OTOMATİK YAYIN SİSTEMİ</div>
+<h1>ELİS TV</h1>
+<div class="sub">ELİS OUTDOOR LIVING</div>
+<div class="sub">OTOMATİK TELEVİZYON YAYINI</div>
 </header>
 
 <main>
-
 <div class="panel">
-  <video id="video" controls playsinline preload="auto" muted></video>
-
-  <div class="buttons">
-    <button onclick="toggleSound()" id="soundButton">SESİ AÇ</button>
-    <button onclick="nextVideo()">SONRAKİ VİDEO</button>
-    <button onclick="playCurrent()">YENİDEN OYNAT</button>
-  </div>
+<video id="video" controls playsinline autoplay muted preload="auto"></video>
+<div class="buttons">
+<button id="soundButton" onclick="toggleSound()">SESİ AÇ</button>
+<button onclick="nextVideo()">SONRAKİ VİDEO</button>
+<button onclick="playCurrent()">YENİDEN OYNAT</button>
+</div>
 </div>
 
 <div class="panel">
-  <div class="status" id="status">YAYIN HAZIRLANIYOR...</div>
-  <div class="info" id="currentTitle"></div>
-  <div class="info" id="counter"></div>
-  <div class="info live">● ELİS TV OYNATICISI HAZIR</div>
+<div class="status" id="status">YAYIN LİSTESİ YÜKLENİYOR...</div>
+<div class="info" id="currentTitle"></div>
+<div class="info" id="counter"></div>
+<div class="info live">● ELİS TV OYNATICISI</div>
 </div>
-
 </main>
 
-<footer>
-ELİS TV • ELİS BIOKLİMATİK PERGOLA<br>
-ELİS PERDE & TENTE
-</footer>
+<footer>ELİS TV • ELİS BIOKLİMATİK PERGOLA<br>ELİS PERDE & TENTE</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
-
 <script>
-const playlist = [
-  {
-    name:"ELİS Bioklimatik Pergola Tanıtım",
-    url:"./YouCut_20261203_161109447.mp4",
-    type:"mp4"
-  },
-  {
-    name:"ELİS TV HLS Test Yayını",
-    url:"./test-stream/elis-tv-test.m3u8",
-    type:"hls"
-  }
-];
-
+let playlist=[];
 let current=0;
 let hls=null;
 let changing=false;
@@ -107,17 +65,14 @@ const soundButton=document.getElementById("soundButton");
 
 function updateInfo(){
   currentTitle.textContent="Şu anda: "+playlist[current].name;
-  counter.textContent="Yayın listesi: "+playlist.length+
-    " video | Video "+(current+1)+" / "+playlist.length;
+  counter.textContent="Aktif video: "+(current+1)+" / "+playlist.length;
 }
 
 function playCurrent(){
+  if(!playlist.length)return;
   changing=true;
 
-  if(hls){
-    hls.destroy();
-    hls=null;
-  }
+  if(hls){hls.destroy();hls=null;}
 
   video.pause();
   video.removeAttribute("src");
@@ -127,54 +82,40 @@ function playCurrent(){
   updateInfo();
   statusText.textContent="VİDEO YÜKLENİYOR...";
 
-  if(item.type==="mp4"){
-    video.src=item.url;
-    video.load();
-    changing=false;
-    video.play().catch(()=>{
-      statusText.textContent="OYNATMAK İÇİN PLAY DÜĞMESİNE DOKUNUN.";
-    });
-    return;
-  }
-
   if(item.type==="hls"){
     if(video.canPlayType("application/vnd.apple.mpegurl")){
       video.src=item.url;
-      video.load();
-      changing=false;
-      video.play().catch(()=>{
-        statusText.textContent="OYNATMAK İÇİN PLAY DÜĞMESİNE DOKUNUN.";
-      });
-      return;
-    }
-
-    if(window.Hls && Hls.isSupported()){
+    }else if(window.Hls && Hls.isSupported()){
       hls=new Hls();
       hls.loadSource(item.url);
       hls.attachMedia(video);
-
       hls.on(Hls.Events.MANIFEST_PARSED,()=>{
         changing=false;
-        video.play().catch(()=>{
-          statusText.textContent="OYNATMAK İÇİN PLAY DÜĞMESİNE DOKUNUN.";
-        });
+        video.play().catch(()=>statusText.textContent="PLAY DÜĞMESİNE DOKUNUN.");
       });
-
       hls.on(Hls.Events.ERROR,(event,data)=>{
         if(data.fatal){
+          changing=false;
           statusText.textContent="HLS YAYIN HATASI.";
         }
       });
       return;
+    }else{
+      changing=false;
+      statusText.textContent="HLS DESTEKLENMİYOR.";
+      return;
     }
+  }else{
+    video.src=item.url;
   }
 
+  video.load();
   changing=false;
-  statusText.textContent="BU VİDEO FORMATI DESTEKLENMİYOR.";
+  video.play().catch(()=>statusText.textContent="PLAY DÜĞMESİNE DOKUNUN.");
 }
 
 function nextVideo(){
-  if(changing)return;
+  if(changing || !playlist.length)return;
   current=(current+1)%playlist.length;
   playCurrent();
 }
@@ -182,30 +123,42 @@ function nextVideo(){
 function toggleSound(){
   video.muted=!video.muted;
   soundButton.textContent=video.muted?"SESİ AÇ":"SESİ KAPAT";
-  if(video.paused){
-    video.play().catch(()=>{});
-  }
+  if(video.paused)video.play().catch(()=>{});
 }
 
 video.addEventListener("playing",()=>{
   statusText.textContent="● YAYIN AKTİF";
 });
 
-video.addEventListener("ended",()=>{
-  nextVideo();
-});
+video.addEventListener("ended",nextVideo);
 
 video.addEventListener("error",()=>{
   if(!changing){
-    const e=video.error;
-    statusText.textContent="VİDEO HATASI: "+
-      (e ? "Kod "+e.code : "Bilinmeyen hata");
+    statusText.textContent="VİDEO HATASI: "+(video.error?video.error.code:"Bilinmeyen hata");
   }
 });
 
-updateInfo();
-playCurrent();
-</script>
+async function loadPlaylist(){
+  try{
+    const response=await fetch("./playlist.json?v="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
 
+    const data=await response.json();
+    playlist=(data.videos||[]).filter(item=>item.enabled && item.name && item.url);
+
+    if(!playlist.length){
+      statusText.textContent="YAYIN LİSTESİNDE AKTİF VİDEO YOK.";
+      return;
+    }
+
+    current=0;
+    playCurrent();
+  }catch(error){
+    statusText.textContent="YAYIN LİSTESİ YÜKLENEMEDİ: "+error.message;
+  }
+}
+
+loadPlaylist();
+</script>
 </body>
 </html>
