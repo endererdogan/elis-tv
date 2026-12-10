@@ -25,6 +25,14 @@
       "category": "Tanıtım",
       "description": "",
       "enabled": true
+    },
+    {
+      "name": "Kredi kartına 3 taksit Kampanyası",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1796929811912-b2d0c49f-1000260951.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
     }
   ]
 }
