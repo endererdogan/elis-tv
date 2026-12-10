@@ -57,6 +57,14 @@
       "category": "Tanıtım",
       "description": "",
       "enabled": true
+    },
+    {
+      "name": "Mutluluk elisle başlar",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1796934036359-78a251d4-1000262917.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
     }
   ]
 }
