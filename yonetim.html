@@ -1,71 +1,249 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171717">
-<title>ELİS TV Yönetim Merkezi</title>
+<title>ELİS TV | Güvenli Yayın Yönetimi</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 12px;background:linear-gradient(120deg,#171717,#4b1010);border-bottom:3px solid #d6ad36}
-h1{margin:0;color:#f1cf55;letter-spacing:3px}
-main{max-width:650px;margin:auto;padding:18px}
-.card{background:#202020;border:1px solid #444;border-radius:12px;padding:18px;margin-bottom:15px}
-button{display:block;width:100%;padding:15px;margin-top:12px;border:0;border-radius:7px;background:#d6ad36;color:#171717;font-weight:bold;font-size:15px}
-.secondary{background:#333;color:white}
-p{color:#ccc;line-height:1.6;font-size:14px}
-small{color:#aaa}
-a{color:#f1cf55}
+body{margin:0;background:#101010;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px 16px;text-align:center;background:linear-gradient(120deg,#171717,#4b1010);border-bottom:3px solid #d6ad36}
+h1{margin:0;color:#f1cf55;letter-spacing:4px;font-size:30px}
+.sub{margin-top:8px;color:#ddd;font-size:12px;letter-spacing:1.5px}
+main{max-width:850px;margin:20px auto;padding:0 14px}
+.panel{background:#202020;border:1px solid #393939;border-radius:10px;padding:17px;margin-bottom:15px}
+h2{font-size:18px;color:#f1cf55;margin:0 0 12px}
+p{font-size:14px;line-height:1.55;color:#ccc}
+button{border:0;border-radius:7px;padding:13px 16px;font-weight:bold;background:#d6ad36;color:#171717;cursor:pointer;margin:4px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#3b82f6;color:white}
+.danger{background:#a83232;color:white}
+textarea{width:100%;min-height:280px;background:#111;color:#e9e9e9;border:1px solid #666;border-radius:7px;padding:12px;font:13px/1.5 monospace;resize:vertical}
+.status{padding:11px;border-radius:7px;background:#151515;color:#f1cf55;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.code{font-size:28px;font-weight:bold;letter-spacing:4px;color:#f1cf55;text-align:center;padding:12px}
+a{color:#7db7ff}
+.small{font-size:12px;color:#aaa}
+.hidden{display:none}
+footer{text-align:center;padding:20px;color:#999;font-size:12px}
 </style>
 </head>
 <body>
 <header>
 <h1>ELİS TV</h1>
-<p>YÖNETİM MERKEZİ</p>
-<small>GitHub hesabı üzerinden güvenli yönetim</small>
+<div class="sub">GÜVENLİ YAYIN YÖNETİM PANELİ</div>
 </header>
 <main>
-<div class="card">
-<h3>Yayın Yönetimi</h3>
-<p>GitHub hesabınla giriş yaparak yayın listeni düzenle.</p>
-<button onclick="openGitHub('https://github.com/endererdogan/elis-tv/edit/main/playlist.json')">
-YAYIN LİSTESİNİ YÖNET
-</button>
+<section class="panel">
+<h2>1. GitHub hesabıyla giriş</h2>
+<p>GitHub cihaz doğrulamasıyla giriş yapın. Açılan GitHub sayfasında kodu girip ELIS-TV-Manager uygulamasına izin verin.</p>
+<button id="loginBtn" onclick="startLogin()">GITHUB İLE GİRİŞ YAP</button>
+<div id="deviceBox" class="hidden">
+  <p>GitHub doğrulama sayfasını açın:</p>
+  <p><a id="verifyLink" href="https://github.com/login/device" target="_blank" rel="noopener">github.com/login/device adresini aç</a></p>
+  <div class="code" id="userCode"></div>
+  <p class="small">Kodu GitHub sayfasına girin. Bu ekranı kapatmayın; onayınızı otomatik kontrol edeceğiz.</p>
 </div>
+<div id="loginStatus" class="status" role="status">Henüz giriş yapılmadı.</div>
+<button id="logoutBtn" class="danger hidden" onclick="logout()">ÇIKIŞ YAP</button>
+</section>
 
-<div class="card">
-<h3>Video Arşivi</h3>
-<p>Yeni reklam videolarını GitHub deposuna yükle.</p>
-<button onclick="openGitHub('https://github.com/endererdogan/elis-tv/upload/main')">
-YENİ VİDEO YÜKLE
-</button>
+<section id="editorPanel" class="panel hidden">
+<h2>2. Yayın listesini düzenle</h2>
+<p>Bu alan depodaki <b>playlist.json</b> dosyasını gösterir. Video eklemek için önce videoyu GitHub deposunun kök klasörüne yükleyin; sonra buradaki JSON listesine ekleyin.</p>
+<textarea id="playlistEditor" spellcheck="false" aria-label="Yayın listesi JSON"></textarea>
+<div>
+<button class="secondary" onclick="reloadPlaylist()">GITHUB'DAN YENİDEN YÜKLE</button>
+<button onclick="savePlaylist()">YAYIN LİSTESİNİ KAYDET</button>
 </div>
+<div id="saveStatus" class="status">Giriş yaptıktan sonra yayın listeniz yüklenecek.</div>
+</section>
 
-<div class="card">
-<h3>Yayın Ekranı</h3>
-<p>İzleyicilerin gördüğü ELİS TV yayın sayfasını aç.</p>
-<button class="secondary" onclick="openGitHub('https://endererdogan.github.io/elis-tv/yayin.html')">
-ELİS TV'Yİ AÇ
-</button>
-</div>
-
-<div class="card">
-<h3>GitHub Deposu</h3>
-<p>Dosyaları, yayın geçmişini ve değişiklikleri görüntüle.</p>
-<button class="secondary" onclick="openGitHub('https://github.com/endererdogan/elis-tv')">
-GITHUB DEPOSUNU AÇ
-</button>
-</div>
-
-<div class="card">
-<p><b>Güvenlik:</b> GitHub şifren bu sayfaya kaydedilmez. Giriş ve dosya değişiklikleri GitHub'ın kendi ekranlarında yapılır.</p>
-</div>
+<section class="panel">
+<h2>ELİS TV bağlantıları</h2>
+<p><a href="./yayin.html">Televizyon yayınını aç</a></p>
+<p><a href="https://github.com/endererdogan/elis-tv" target="_blank" rel="noopener">GitHub deposunu aç</a></p>
+</section>
+<section class="panel">
+<h2>Güvenlik notu</h2>
+<p class="small">Bu sayfa Client ID kullanır; Client Secret veya Private Key içermez. Erişim token'ı yalnızca açık sayfanın belleğinde tutulur; sayfa yenilenince veya çıkış yapınca silinir. GitHub erişim iznini istediğiniz zaman GitHub hesap ayarlarından kaldırabilirsiniz.</p>
+</section>
 </main>
+<footer>ELİS TV • ELİS BIOKLİMATİK PERGOLA • ELİS PERDE &amp; TENTE</footer>
 <script>
-function openGitHub(url){
-  window.location.href=url;
+"use strict";
+const CLIENT_ID = "Iv23lir8mAuwZGdQyjI6";
+const OWNER = "endererdogan";
+const REPO = "elis-tv";
+const FILE_PATH = "playlist.json";
+const BRANCH = "main";
+const API = "https://api.github.com";
+let accessToken = null;
+let deviceCode = null;
+let pollTimer = null;
+let pollInterval = 5000;
+let fileSha = null;
+
+const $ = id => document.getElementById(id);
+function setLoginStatus(message){ $("loginStatus").textContent = message; }
+function setSaveStatus(message){ $("saveStatus").textContent = message; }
+
+async function startLogin(){
+  $("loginBtn").disabled = true;
+  setLoginStatus("GitHub cihaz kodu isteniyor...");
+  try{
+    const body = new URLSearchParams({client_id:CLIENT_ID});
+    const response = await fetch("https://github.com/login/device/code",{
+      method:"POST",
+      headers:{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},
+      body
+    });
+    const data = await response.json();
+    if(!response.ok || !data.device_code) throw new Error(data.error_description || data.error || "Cihaz kodu alınamadı.");
+    deviceCode = data.device_code;
+    pollInterval = Math.max(5, Number(data.interval || 5)) * 1000;
+    $("userCode").textContent = data.user_code;
+    $("verifyLink").href = data.verification_uri || "https://github.com/login/device";
+    $("deviceBox").classList.remove("hidden");
+    setLoginStatus("GitHub doğrulaması bekleniyor. Kodu GitHub sayfasına girip uygulamaya izin verin.");
+    pollTimer = setTimeout(checkDeviceAuthorization, pollInterval);
+  }catch(error){
+    setLoginStatus("Giriş başlatılamadı: " + error.message + " Eğer tarayıcı bağlantı/CORS hatası gösterirse bu yöntem bu ortamda doğrudan çalışmıyor olabilir.");
+    $("loginBtn").disabled = false;
+  }
+}
+
+async function checkDeviceAuthorization(){
+  if(!deviceCode) return;
+  try{
+    const body = new URLSearchParams({
+      client_id:CLIENT_ID,
+      device_code:deviceCode,
+      grant_type:"urn:ietf:params:oauth:grant-type:device_code"
+    });
+    const response = await fetch("https://github.com/login/oauth/access_token",{
+      method:"POST",
+      headers:{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},
+      body
+    });
+    const data = await response.json();
+    if(data.access_token){
+      accessToken = data.access_token;
+      deviceCode = null;
+      $("deviceBox").classList.add("hidden");
+      $("loginBtn").classList.add("hidden");
+      $("logoutBtn").classList.remove("hidden");
+      setLoginStatus("GitHub girişi başarılı. Yayın listesi yükleniyor...");
+      await reloadPlaylist();
+      return;
+    }
+    if(data.error === "authorization_pending"){
+      setLoginStatus("GitHub onayı bekleniyor...");
+    }else if(data.error === "slow_down"){
+      pollInterval += 5000;
+      setLoginStatus("GitHub isteği yavaşlatmamızı istedi. Bekleniyor...");
+    }else if(data.error === "expired_token" || data.error === "access_denied"){
+      deviceCode = null;
+      $("deviceBox").classList.add("hidden");
+      $("loginBtn").disabled = false;
+      setLoginStatus(data.error === "expired_token" ? "Cihaz kodunun süresi doldu. Yeniden giriş başlatın." : "GitHub erişim izni reddedildi.");
+      return;
+    }else{
+      setLoginStatus("Yetkilendirme yanıtı: " + (data.error_description || data.error || "Henüz tamamlanmadı."));
+    }
+    pollTimer = setTimeout(checkDeviceAuthorization, pollInterval);
+  }catch(error){
+    setLoginStatus("Yetkilendirme kontrol edilemedi: " + error.message + ". Bağlantıyı kontrol edin.");
+    pollTimer = setTimeout(checkDeviceAuthorization, pollInterval);
+  }
+}
+
+function authHeaders(){
+  if(!accessToken) throw new Error("Önce GitHub ile giriş yapın.");
+  return {
+    "Accept":"application/vnd.github+json",
+    "Authorization":"Bearer " + accessToken,
+    "X-GitHub-Api-Version":"2022-11-28"
+  };
+}
+function decodeBase64Utf8(value){
+  const binary = atob(value.replace(/\n/g,""));
+  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  return new TextDecoder("utf-8").decode(bytes);
+}
+function encodeBase64Utf8(value){
+  const bytes = new TextEncoder().encode(value);
+  let binary = "";
+  for(let i=0;i<bytes.length;i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+}
+async function reloadPlaylist(){
+  if(!accessToken) return;
+  setSaveStatus("GitHub deposundan playlist.json okunuyor...");
+  try{
+    const url = `${API}/repos/${OWNER}/${REPO}/contents/${FILE_PATH}?ref=${BRANCH}`;
+    const response = await fetch(url,{headers:authHeaders(),cache:"no-store"});
+    const data = await response.json();
+    if(!response.ok) throw new Error(data.message || "Dosya okunamadı. HTTP " + response.status);
+    if(data.encoding !== "base64" || !data.content) throw new Error("Dosya içeriği beklenen biçimde alınamadı.");
+    fileSha = data.sha;
+    $("playlistEditor").value = decodeBase64Utf8(data.content);
+    $("editorPanel").classList.remove("hidden");
+    setSaveStatus("Yayın listesi GitHub'dan yüklendi. Düzenleyip kaydedebilirsiniz.");
+  }catch(error){
+    setSaveStatus("Yükleme hatası: " + error.message);
+  }
+}
+async function savePlaylist(){
+  if(!accessToken) return;
+  const editor = $("playlistEditor").value;
+  let parsed;
+  try{
+    parsed = JSON.parse(editor);
+    if(!parsed || !Array.isArray(parsed.videos)) throw new Error("JSON içinde videos dizisi bulunmalı.");
+  }catch(error){
+    setSaveStatus("JSON hatası: " + error.message);
+    return;
+  }
+  if(!fileSha){
+    setSaveStatus("Dosya SHA bilgisi yok. Önce GitHub'dan yeniden yükleyin.");
+    return;
+  }
+  setSaveStatus("Yayın listesi GitHub'a kaydediliyor...");
+  try{
+    const url = `${API}/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
+    const response = await fetch(url,{
+      method:"PUT",
+      headers:{...authHeaders(),"Content-Type":"application/json"},
+      body:JSON.stringify({
+        message:"ELIS TV yayın listesi güncellendi",
+        content:encodeBase64Utf8(JSON.stringify(parsed,null,2)+"\n"),
+        sha:fileSha,
+        branch:BRANCH
+      })
+    });
+    const data = await response.json();
+    if(!response.ok) throw new Error(data.message || "Kaydetme başarısız. HTTP " + response.status);
+    fileSha = data.content && data.content.sha ? data.content.sha : fileSha;
+    $("playlistEditor").value = JSON.stringify(parsed,null,2)+"\n";
+    setSaveStatus("Başarılı: playlist.json GitHub deposuna kaydedildi. Yayın sayfasını yenilediğinizde yeni liste kullanılacak.");
+  }catch(error){
+    setSaveStatus("Kaydetme hatası: " + error.message + ". İzinleri ve internet bağlantısını kontrol edin.");
+  }
+}
+function logout(){
+  if(pollTimer) clearTimeout(pollTimer);
+  accessToken = null;
+  deviceCode = null;
+  fileSha = null;
+  $("playlistEditor").value = "";
+  $("editorPanel").classList.add("hidden");
+  $("deviceBox").classList.add("hidden");
+  $("loginBtn").classList.remove("hidden");
+  $("loginBtn").disabled = false;
+  $("logoutBtn").classList.add("hidden");
+  setLoginStatus("Çıkış yapıldı. Erişim token'ı bu sayfanın belleğinden silindi.");
+  setSaveStatus("Oturum kapalı.");
 }
 </script>
 </body>
