@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101319">
+<meta name="description" content="ELİS TV yayın yönetim merkezi">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ELİS TV | Yayın Merkezi</title>
+<style>
+:root{--bg:#0b0e13;--panel:#151a22;--panel2:#1b222d;--line:#293342;--text:#f3f5f8;--muted:#9ba7b7;--gold:#d8b45b;--red:#e34b4b;--green:#42c58a;--blue:#6da8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#263244 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#10151ded;border-bottom:1px solid var(--line);backdrop-filter:blur(16px);padding:14px 16px}
+.top{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#f0d17b,#9b7227);display:grid;place-items:center;color:#111;font-weight:950;letter-spacing:-2px;font-size:19px;box-shadow:0 5px 24px #d8b45b33}.brand strong{display:block;letter-spacing:2px;font-size:18px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.6px}.status{font-size:11px;border:1px solid #315c4c;color:#76e0ad;background:#10271e;padding:7px 10px;border-radius:99px;white-space:nowrap}
+main{max-width:1180px;margin:0 auto;padding:18px 14px 40px}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:14px}.card{background:linear-gradient(145deg,#171e28,#121720);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 35px #0003}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.screen{margin-top:12px;aspect-ratio:16/9;border-radius:13px;overflow:hidden;position:relative;background:linear-gradient(120deg,#202d3a,#101820 60%,#423a28);display:grid;place-items:center;text-align:center}.screen:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b10dd,transparent 60%),radial-gradient(ellipse at 70% 25%,#d8b45b33,transparent 45%)}.screen-content{position:relative;padding:20px}.screen-logo{font-size:clamp(30px,8vw,60px);font-weight:950;letter-spacing:5px;color:#f5d98e;text-shadow:0 3px 20px #000}.screen p{margin:7px 0 0;color:#e8e8e8;letter-spacing:2px;font-size:10px}.screen-tag{position:absolute;top:12px;left:12px;background:#c83232;color:white;font-size:10px;font-weight:900;letter-spacing:1px;padding:6px 9px;border-radius:5px}.screen-foot{position:absolute;bottom:0;left:0;right:0;padding:11px 13px;display:flex;justify-content:space-between;gap:10px;font-size:11px;background:#080b10a8}.muted{color:var(--muted)}.big{font-size:25px;font-weight:850;margin:8px 0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.stat{background:#0e131b;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{font-size:21px;display:block}.stat span{color:var(--muted);font-size:11px}.section{margin-top:15px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.section h2{font-size:16px;margin:0}.btn{border:1px solid var(--line);background:#202a37;color:var(--text);padding:10px 13px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer}.btn.gold{background:linear-gradient(135deg,#e7ca7c,#b88d38);color:#16130c;border:0}.btn.red{background:#54252a;border-color:#78353b}.btn:active{transform:scale(.98)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.queue{display:flex;flex-direction:column;gap:8px}.item{display:flex;align-items:center;gap:10px;background:#10161f;border:1px solid var(--line);border-radius:11px;padding:10px}.thumb{width:48px;height:38px;border-radius:7px;background:linear-gradient(135deg,#67522b,#202d3b);display:grid;place-items:center;color:#f2d78d;font-weight:900;font-size:11px;flex:none}.item-main{min-width:0;flex:1}.item-main b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item-main small{color:var(--muted);font-size:10px}.item button{background:transparent;border:0;color:#ff8888;font-size:18px}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed #394657;border-radius:12px;font-size:12px}input,select{width:100%;background:#0d131b;border:1px solid #344153;color:var(--text);padding:12px;border-radius:10px;margin:6px 0 10px;font:inherit}label{font-size:11px;color:var(--muted);font-weight:700}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}.notice{font-size:11px;line-height:1.55;color:#c2ccd8;background:#101a25;border:1px solid #2c4055;border-radius:12px;padding:12px}.tabs{display:flex;gap:7px;overflow:auto;margin:16px 0}.tab{white-space:nowrap;background:#151c26;border:1px solid var(--line);color:var(--muted);padding:9px 12px;border-radius:99px;font-size:11px}.tab.active{color:#16130c;background:var(--gold);border-color:var(--gold);font-weight:900}.footer{text-align:center;color:#687587;font-size:10px;padding:22px 0}
+@media(max-width:760px){.hero,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}main{padding:13px 11px 30px}.card{padding:13px}.status{font-size:9px}.brand strong{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">E</div><div><strong>ELİS TV</strong><small>YAYIN YÖNETİM MERKEZİ</small></div></div><div class="status">● KONTROL PANELİ HAZIR</div></div></header>
+<main>
+<div class="hero">
+<section class="card">
+<div class="eyebrow">Kanal önizlemesi · 16:9</div>
+<div class="screen"><div class="screen-tag">ELİS TV</div><div class="screen-content"><div class="screen-logo">ELİS TV</div><p>OUTDOOR LIVING · PERGOLA · TENTE</p></div><div class="screen-foot"><span>YAYIN ÖNİZLEMESİ</span><span id="clock">--:--:--</span></div></div>
+<div class="section-head" style="margin-top:13px"><div><div class="eyebrow">Seçili içerik</div><b id="nowTitle">Henüz yayın içeriği eklenmedi</b></div><button class="btn gold" id="pickBtn">İÇERİK EKLE</button></div>
+<div class="notice">Bu ilk sürüm yayın kontrol panelidir. Henüz internete canlı video göndermiyor. Gerçek yayın bağlantısı, yayın sunucusu ve izleyici oynatıcısı sonraki kurulum adımında bağlanacak.</div>
+</section>
+<section class="card">
+<div class="eyebrow">Yayın merkezi</div><div class="big">ELİS TV</div><div class="muted" style="font-size:12px">Reklam ve tanıtım kanalı</div>
+<div class="stats"><div class="stat"><b id="count">0</b><span>Yayın kuyruğu</span></div><div class="stat"><b>16:9</b><span>Hedef yayın formatı</span></div><div class="stat"><b>HD</b><span>Önerilen içerik</span></div><div class="stat"><b>7/24</b><span>Hedef yayın düzeni</span></div></div>
+<div class="section"><button class="btn gold" style="width:100%" id="installBtn">TELEFONA UYGULAMA OLARAK EKLE</button></div>
+<div class="section notice">Profesyonel yayın için videoların yayın hakları ELİS TV'ye ait olmalı veya gerekli izinler alınmış olmalı. İzleyiciye ücretsiz erişim sağlamak, yayın altyapısının ücretsiz olduğu anlamına gelmez.</div>
+</section>
+</div>
+<div class="tabs"><button class="tab active">Yayın akışı</button><button class="tab">İçerik kütüphanesi</button><button class="tab">Kanal kimliği</button><button class="tab">Teknik durum</button></div>
+<div class="grid2">
+<section class="card"><div class="section-head"><h2>Yayın kuyruğu</h2><button class="btn" id="clearBtn">Temizle</button></div><div class="queue" id="queue"><div class="empty">Henüz içerik eklenmedi.<br>MP4 videolarını seçerek yayın listenizi oluşturun.</div></div></section>
+<section class="card"><h2 style="margin:0 0 12px">İçerik ekle</h2><label>Video dosyası (MP4 önerilir)</label><input id="file" type="file" accept="video/*" multiple><div class="notice">Dosyalar bu cihazda seçilir. Bu panel dosyaları sunucuya yüklemez; ilk sürümde yalnızca yerel yayın planını tutar. Büyük video dosyalarını telefon hafızasında çoğaltmayın.</div><div class="section"><label>Yayın kategorisi</label><select id="category"><option>ELİS Pergola</option><option>ELİS Tente</option><option>Firma Tanıtımı</option><option>Reklam Kuşağı</option><option>Kurumsal Tanıtım</option></select></div><button class="btn gold" style="width:100%" id="addBtn">SEÇİLENLERİ KUYRUĞA EKLE</button></section>
+</div>
+<div class="footer">ELİS TV · YAYIN YÖNETİM MERKEZİ · SÜRÜM 0.1 · ANDROID PWA</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let files=[];
+function render(){ $('count').textContent=files.length;$('queue').innerHTML='';if(!files.length){$('queue').innerHTML='<div class="empty">Henüz içerik eklenmedi.<br>MP4 videolarını seçerek yayın listenizi oluşturun.</div>';$('nowTitle').textContent='Henüz yayın içeriği eklenmedi';return;}files.forEach((f,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<div class="thumb">ELİS</div><div class="item-main"><b></b><small></small></div><button aria-label="Sil">×</button>`;d.querySelector('b').textContent=f.name;d.querySelector('small').textContent=f.category+' · '+(f.size/1048576).toFixed(1)+' MB';d.querySelector('button').onclick=()=>{files.splice(i,1);render()};$('queue').appendChild(d)});$('nowTitle').textContent=files[0].name}
+$('addBtn').onclick=()=>{const selected=[...$('file').files];if(!selected.length){alert('Önce video dosyası seçin.');return}selected.forEach(f=>files.push({name:f.name,size:f.size,category:$('category').value}));$('file').value='';render()};
+$('clearBtn').onclick=()=>{if(confirm('Yayın kuyruğu temizlensin mi?')){files=[];render()}};
+$('pickBtn').onclick=()=>$('file').click();
+$('installBtn').onclick=async()=>{if(window.deferredPrompt){window.deferredPrompt.prompt();await window.deferredPrompt.userChoice;window.deferredPrompt=null}else{alert('Chrome menüsünden “Uygulamayı yükle” veya “Ana ekrana ekle” seçeneğini kullanın. Bunun için sayfanın HTTPS üzerinden açılması gerekir.')}};
+setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('tr-TR'),1000);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.deferredPrompt=e});
+</script>
+</body></html>

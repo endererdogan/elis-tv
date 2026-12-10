@@ -1,0 +1,46 @@
+ELİS TV — ANDROID TELEFONDAN KURULUM (v0.2)
+
+BU SÜRÜM NE YAPAR?
+- Android Chrome'da açılabilen ELİS TV kontrol paneli taslağıdır.
+- Video dosyalarını seçip yerel yayın kuyruğu taslağı oluşturmanı sağlar.
+- Henüz videoları internete yüklemez, canlı yayın yapmaz ve 7/24 yayın sunucusu değildir.
+
+GEREKENLER
+- Android telefon ve Google Chrome
+- GitHub hesabı
+- İnternet bağlantısı
+
+1) ZIP DOSYASINI TELEFONA İNDİR
+- ZIP paketini Android telefona indir.
+- Dosyalar uygulamasında İndirilenler klasörünü aç.
+- ZIP dosyasına dokunup klasöre çıkar.
+
+2) DOSYALARI GITHUB'A TELEFONDAN YÜKLE
+- Chrome'dan https://github.com adresini aç ve giriş yap.
+- Yeni bir depo (repository) oluştur. Örnek ad: elis-tv
+- Bu panelde gizli anahtar, parola veya özel müşteri verisi bulunmamalıdır.
+- Depo dosya ekranında Add file > Upload files yolunu aç.
+- ZIP'in içindeki dosyaları (index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png) yükle. ZIP'in kendisini değil, içindeki dosyaları yükle.
+- Commit changes ile kaydet.
+
+3) GITHUB PAGES'İ AÇ
+- Depoda Settings > Pages bölümünü aç.
+- Build and deployment altında Deploy from a branch seç.
+- Branch: main; folder: /(root) seçip Save'e dokun.
+- GitHub sayfanın yayın adresini oluşturana kadar bekle. Adres genellikle https://KULLANICI.github.io/elis-tv/ biçimindedir; kendi hesabının verdiği gerçek adresi kullan.
+
+4) ANDROID'E UYGULAMA GİBİ EKLE
+- Oluşan HTTPS adresini Chrome'da aç.
+- Chrome sağ üst ⋮ menüsü > Uygulamayı yükle veya Ana ekrana ekle seçeneğini kullan.
+- ELİS TV simgesi ana ekrana eklenir.
+
+ÖNEMLİ SINIRLAR VE GÜVENLİK
+- Bu yalnızca kontrol paneli taslağının telefona kurulmasıdır; gerçek yayın altyapısı henüz kurulmamıştır.
+- Bu panelin mevcut sürümünde seçilen video dosyaları sunucuya aktarılmaz ve sayfa yenilenince kuyruk kalıcı saklanmayabilir.
+- GitHub Pages statik web sayfası barındırır; 7/24 video yayın sunucusu değildir.
+- Ücretsiz servislerin limitleri ve koşulları değişebilir. Ücretli plana otomatik geçiş yapma.
+- Yayınlayacağın tüm video, fotoğraf, müzik ve seslerin kullanım haklarını kontrol et.
+- GitHub'a yayın anahtarı, API anahtarı, parola veya özel müşteri bilgisi yükleme.
+
+SONRAKİ AŞAMA
+Kontrol paneli telefona kurulduktan sonra, ücretsiz sınırları açıkça gösteren ve ücretli servise otomatik geçmeyen yayın altyapısını kuracağız. Gerçek 7/24 yayın için sunucunun sürekli çalışması ve izleyici trafiğini taşıması gerekir; sıfır maliyetle sınırsız yayın garantisi verilemez.
