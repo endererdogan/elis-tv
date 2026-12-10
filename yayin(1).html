@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="ELİS TV - ELİS Bioklimatik Pergola ve ELİS Perde & Tente yayın kanalı.">
+<title>ELİS TV | Ana Yayın</title>
+<style>
+:root{
+  color-scheme:dark;--gold:#e4bd55;--gold2:#f6df9a;--red:#a72c38;
+  --bg:#080b12;--panel:#111a28;--panel2:#172235;--muted:#a7b2c2;
+  --line:rgba(228,189,85,.25);--green:#69d5a3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding-bottom:42px;background:radial-gradient(ellipse at 50% -20%,#29364b 0,#111a28 38%,var(--bg) 78%);color:#f5f6f8;font-family:Arial,Helvetica,sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.topbar{position:sticky;top:0;z-index:8;min-height:72px;padding:10px clamp(13px,4vw,54px);display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);background:rgba(5,8,13,.94);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:47px;height:47px;flex:none;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-weight:900;font-size:16px;letter-spacing:-1px;background:linear-gradient(145deg,#35272a,#101722);box-shadow:0 0 24px #e4bd5522}
+.brand-name{font-size:clamp(18px,3vw,25px);font-weight:900;letter-spacing:4px;color:var(--gold2)}
+.brand-sub{font-size:9px;letter-spacing:1.5px;color:#b8c1ce;margin-top:4px}
+.top-right{display:flex;align-items:center;gap:15px;color:#c5ced9;font-size:11px;letter-spacing:1px;white-space:nowrap}
+.onair{display:flex;align-items:center;gap:7px;color:#ff858a;font-weight:bold}
+.dot{width:8px;height:8px;display:inline-block;background:#ef4e55;border-radius:50%;box-shadow:0 0 12px #ef4e55;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px #ef4e55}}
+.ticker{height:38px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#8c202b,#50151d);border-bottom:1px solid #d5a94b66}
+.ticker-label{height:100%;display:flex;align-items:center;gap:7px;padding:0 15px;background:var(--gold);color:#17130a;font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap;z-index:1}
+.ticker-window{overflow:hidden;flex:1;white-space:nowrap}
+.ticker-track{display:inline-flex;align-items:center;gap:55px;min-width:max-content;padding-left:28px;animation:marquee 34s linear infinite;font-size:12px;font-weight:bold;letter-spacing:.35px}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.shell{width:min(1440px,96%);margin:22px auto 0}
+.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:bold;margin:0 0 12px 2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:stretch}
+.player-card{background:#030507;border:1px solid #394252;border-radius:15px;overflow:hidden;box-shadow:0 20px 60px #0009;position:relative;min-width:0}
+.screen{position:relative;background:#000;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+video{width:100%;height:100%;object-fit:contain;background:#000}
+.watermark{position:absolute;top:15px;left:17px;z-index:2;pointer-events:none;font-size:14px;font-weight:900;letter-spacing:3px;color:#fff;text-shadow:0 2px 8px #000;opacity:.9}
+.watermark span{color:var(--gold2)}
+.live-chip{position:absolute;top:14px;right:15px;z-index:2;display:flex;align-items:center;gap:7px;background:#8f2028e8;padding:7px 10px;border-radius:5px;font-size:10px;font-weight:bold;letter-spacing:1.2px}
+.screen-hint{position:absolute;inset:auto 0 0;padding:45px 18px 13px;background:linear-gradient(transparent,#000c);display:flex;align-items:end;justify-content:space-between;gap:10px;pointer-events:none}
+.screen-hint strong{font-size:clamp(14px,2vw,20px);text-shadow:0 2px 8px #000}
+.screen-hint small{color:#f0d995;letter-spacing:1px}
+.controlbar{padding:11px 13px;background:linear-gradient(90deg,#121a27,#0c111a);display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #333d4b}
+.controlbar button,.side-actions button,.guide-head button{border:1px solid #596274;background:#1a2433;color:#f4f5f7;border-radius:7px;padding:10px 12px;font-size:10px;font-weight:bold;letter-spacing:.4px}
+.controlbar button.primary{background:linear-gradient(135deg,#f1d47e,#c89b37);border-color:#f3d987;color:#17130a}
+.controlbar button:hover,.side-actions button:hover,.guide-head button:hover{border-color:var(--gold);background:#29364a}
+.controlbar button.primary:hover{background:var(--gold2);color:#17130a}
+.spacer{flex:1}
+.side-card{background:linear-gradient(160deg,#172131,#0e141e);border:1px solid #344052;border-radius:15px;padding:17px;display:flex;flex-direction:column;min-height:100%}
+.side-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:14px}
+.side-head strong{font-size:12px;letter-spacing:2px;color:var(--gold2)}
+.side-head span{font-size:9px;color:#9eabbc;letter-spacing:1px}
+.now-label{font-size:10px;color:#ff858a;letter-spacing:2px;font-weight:bold;margin-bottom:8px}
+.program-title{font-size:20px;line-height:1.25;font-weight:bold;margin-bottom:9px;overflow-wrap:anywhere}
+.program-meta{font-size:11px;color:#aeb9c8;line-height:1.7}
+.program-description{font-size:12px;color:#d1d8e2;line-height:1.55;margin-top:10px}
+.gold-line{height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:16px 0}
+.next-label{font-size:10px;color:var(--gold);letter-spacing:2px;font-weight:bold;margin-bottom:8px}
+.next-title{font-size:15px;font-weight:bold;line-height:1.35;overflow-wrap:anywhere}
+.next-meta{font-size:11px;color:#9ba8ba;margin-top:7px}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:20px}
+.side-actions button{padding:11px 7px}
+.side-actions button:first-child{grid-column:1/-1;background:#263449;border-color:#596b83}
+.promo-card{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,#28251c,#111a28);min-height:112px;display:flex;flex-direction:column;justify-content:center;transition:opacity .35s,transform .35s}
+.promo-card.changing{opacity:0;transform:translateY(7px)}
+.promo-kicker{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:bold;margin-bottom:7px}
+.promo-title{font-size:15px;font-weight:bold;line-height:1.3}
+.promo-copy{font-size:11px;line-height:1.5;color:#c3cbd6;margin-top:6px}
+.lower{display:grid;grid-template-columns:1fr;gap:15px;margin-top:17px}
+.guide{background:linear-gradient(110deg,#141e2c,#0e141e);border:1px solid #344052;border-radius:13px;padding:16px}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.guide-head strong{font-size:12px;letter-spacing:2px;color:var(--gold2)}
+.guide-head span{font-size:10px;color:#9ba8ba}
+.guide-list{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-color:#5e5336 #141e2c}
+.program{flex:0 0 225px;text-align:left;background:#0c121c;border:1px solid #344052;border-radius:9px;padding:12px;min-height:112px;color:#fff}
+.program.active{border-color:var(--gold);background:linear-gradient(145deg,#302a1b,#111824);box-shadow:inset 3px 0 var(--gold)}
+.program .number{font-size:9px;color:var(--gold);letter-spacing:1.5px;margin-bottom:7px}
+.program .name{font-size:12px;font-weight:bold;line-height:1.35;overflow-wrap:anywhere}
+.program .kind{font-size:9px;color:#93a0b2;margin-top:7px}
+.program .description{font-size:10px;color:#b7c1cf;line-height:1.4;margin-top:7px}
+.footer{padding:24px 12px 0;text-align:center;color:#78869a;font-size:10px;letter-spacing:1.1px;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#202c3d;border:1px solid var(--gold);color:#fff;padding:12px 17px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:40;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{display:none;position:fixed;inset:0;background:#05080df2;z-index:25;padding:4vh 4vw;overflow:auto}
+.overlay.open{display:block;animation:fadeIn .2s ease}
+.overlay-inner{max-width:950px;margin:auto;background:#121b29;border:1px solid var(--gold);border-radius:14px;padding:20px}
+.overlay-title{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--gold2);letter-spacing:2px;font-weight:bold;margin-bottom:15px}
+.overlay-title button{background:#29364a;border:1px solid #596274;color:white;padding:9px 14px;border-radius:6px}
+.overlay-item{padding:13px;border-bottom:1px solid #2b3748;display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.overlay-item.current{background:#282719}
+.overlay-item .idx{color:var(--gold);font-size:12px;min-width:28px}
+.overlay-item .desc{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
+.overlay-item .type{font-size:10px;color:#9ba8ba;margin-top:4px}
+.overlay-item .summary{font-size:11px;color:#c0c9d5;line-height:1.5;margin-top:6px}
+.intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#28364d 0,#101827 48%,#05070c 100%);transition:opacity .65s,visibility .65s}
+.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-content{animation:introRise .9s ease both}
+@keyframes introRise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.intro-logo{width:86px;height:86px;margin:0 auto 17px;border:2px solid var(--gold);border-radius:24px;display:grid;place-items:center;color:var(--gold2);font-size:25px;font-weight:900;box-shadow:0 0 45px #e4bd5533}
+.intro h1{font-size:clamp(32px,8vw,58px);letter-spacing:8px;color:var(--gold2);margin:0}
+.intro p{font-size:11px;letter-spacing:3px;color:#c5ced9;margin:12px 0 26px}
+.intro button{border:1px solid var(--gold2);border-radius:8px;padding:14px 25px;background:linear-gradient(135deg,#f1d47e,#c89b37);color:#17130a;font-weight:900;letter-spacing:1.2px}
+.intro-note{font-size:10px!important;letter-spacing:.5px!important;color:#8f9bad!important;margin-top:16px!important}
+.transition{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(110deg,transparent,#f6df9a22,transparent);transform:translateX(-120%);opacity:0}
+.transition.run{animation:wipe .75s ease}
+@keyframes wipe{0%{transform:translateX(-120%);opacity:0}35%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.side-card{min-height:260px}.side-actions{margin-top:15px}.shell{width:94%;margin-top:16px}.promo-card{min-height:100px}}
+@media(max-width:520px){
+ .topbar{min-height:64px;padding:8px 12px}.logo{width:39px;height:39px;border-radius:10px}.brand{gap:9px}.brand-name{font-size:19px;letter-spacing:3px}.brand-sub{font-size:7px;letter-spacing:1px}.top-right{font-size:9px;gap:8px}
+ .ticker{height:35px}.ticker-label{padding:0 9px;font-size:9px}.ticker-track{font-size:11px;gap:35px}
+ .shell{width:100%;padding:0 9px}.screen{aspect-ratio:16/9}.controlbar{padding:9px;gap:6px}.controlbar button{padding:10px 8px;font-size:9px}.side-card{padding:14px}.program{flex-basis:185px}.guide{padding:13px}.overlay{padding:2vh 3vw}.overlay-inner{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="logo">ELİS</div><div><div class="brand-name">ELİS TV</div><div class="brand-sub">OUTDOOR LIVING • PERDE & TENTE</div></div></div>
+ <div class="top-right"><span class="onair"><i class="dot"></i> YAYINDA</span><span id="clock">--:--:--</span><span id="dateText">--</span></div>
+</header>
+
+<div class="ticker" aria-label="Reklam ve duyuru bandı">
+ <div class="ticker-label">ELİS DUYURU</div>
+ <div class="ticker-window"><div class="ticker-track" id="tickerTrack">
+  <span>ELİS BİOKLİMATİK PERGOLA • Dört mevsim konforlu yaşam alanları</span><span>ELİS PERDE & TENTE • Evinize ve işletmenize özel çözümler</span><span>BODRUM İÇİ MONTAJ DAHİL • Bilgi: 0555 101 55 01</span><span>ELİS TV • İyi seyirler diler</span>
+  <span>ELİS BİOKLİMATİK PERGOLA • Dört mevsim konforlu yaşam alanları</span><span>ELİS PERDE & TENTE • Evinize ve işletmenize özel çözümler</span><span>BODRUM İÇİ MONTAJ DAHİL • Bilgi: 0555 101 55 01</span><span>ELİS TV • İyi seyirler diler</span>
+ </div></div>
+</div>
+
+<main class="shell">
+ <div class="eyebrow">ELİS TV / ANA KANAL • KANAL NO: 001</div>
+ <section class="stage">
+  <div class="player-card">
+   <div class="screen">
+    <video id="video" controls playsinline autoplay muted preload="metadata"></video>
+    <div class="watermark">ELİS <span>TV</span></div>
+    <div class="live-chip"><i class="dot"></i> ELİS TV</div>
+    <div class="screen-hint"><div><strong id="screenTitle">ELİS TV yayın akışı</strong><br><small>OUTDOOR LIVING • PERDE & TENTE</small></div><small id="screenCount"></small></div>
+    <div class="transition" id="transition"></div>
+   </div>
+   <div class="controlbar">
+    <button class="primary" id="playButton" type="button" onclick="togglePlay()">▶ OYNAT</button>
+    <button type="button" onclick="previousVideo()">|◀ ÖNCEKİ</button>
+    <button type="button" onclick="nextVideo()">SONRAKİ ▶|</button>
+    <button id="soundButton" type="button" onclick="toggleSound()">SESİ AÇ</button>
+    <span class="spacer"></span>
+    <button type="button" onclick="openGuide()">☷ REHBER</button>
+    <button type="button" onclick="toggleFullscreen()">⛶ TAM EKRAN</button>
+   </div>
+  </div>
+
+  <aside class="side-card">
+   <div class="side-head"><strong>YAYIN BİLGİSİ</strong><span>KANAL 001</span></div>
+   <div class="now-label">● ŞİMDİ YAYINDA</div>
+   <div class="program-title" id="currentTitle">Yayın listesi yükleniyor…</div>
+   <div class="program-meta" id="currentMeta">ELİS TV ana kanal</div>
+   <div class="program-description" id="currentDescription">ELİS TV yayın akışına hoş geldiniz.</div>
+   <div class="gold-line"></div>
+   <div class="next-label">SIRADAKİ PROGRAM</div>
+   <div class="next-title" id="nextTitle">Yayın listesi bekleniyor</div>
+   <div class="next-meta" id="nextMeta">Otomatik yayın akışı</div>
+   <div class="side-actions">
+    <button type="button" onclick="playCurrent()">↻ PROGRAMI BAŞTAN OYNAT</button>
+    <button type="button" onclick="openGuide()">YAYIN AKIŞI</button>
+    <button type="button" onclick="toggleFullscreen()">TAM EKRAN</button>
+   </div>
+   <div class="promo-card" id="promoCard">
+    <div class="promo-kicker" id="promoKicker">ELİS TV • TANITIM</div>
+    <div class="promo-title" id="promoTitle">Yaşam alanınıza değer katın</div>
+    <div class="promo-copy" id="promoCopy">ELİS Bioklimatik Pergola ve ELİS Perde & Tente çözümleri.</div>
+   </div>
+  </aside>
+ </section>
+
+ <section class="lower">
+  <div class="guide">
+   <div class="guide-head"><strong>GELİŞMİŞ PROGRAM REHBERİ</strong><span id="guideCount">Yayın listesi yükleniyor…</span><button type="button" onclick="openGuide()">TÜM PROGRAMLAR</button></div>
+   <div class="guide-list" id="guideList"><div class="program"><div class="name">Yayın listesi yükleniyor…</div></div></div>
+  </div>
+ </section>
+</main>
+
+<footer class="footer">ELİS TV • ELİS BİOKLİMATİK PERGOLA • ELİS PERDE & TENTE<br>YAYIN KANALI 001 • İYİ SEYİRLER</footer>
+
+<div class="overlay" id="guideOverlay" aria-hidden="true">
+ <div class="overlay-inner">
+  <div class="overlay-title"><span>ELİS TV • KANAL REHBERİ</span><button type="button" onclick="closeGuide()">KAPAT ✕</button></div>
+  <div id="overlayList"></div>
+ </div>
+</div>
+<div class="intro" id="intro">
+ <div class="intro-content">
+  <div class="intro-logo">ELİS</div>
+  <h1>ELİS TV</h1>
+  <p>OUTDOOR LIVING • PERDE & TENTE</p>
+  <button type="button" onclick="startChannel()">YAYINI BAŞLAT</button>
+  <p class="intro-note">Yayın başladıktan sonra ses kontrolünü kullanabilirsiniz.</p>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+"use strict";
+let playlist=[],current=0,hls=null,changing=false,toastTimer=null,promoTimer=null,promoIndex=0;
+const video=document.getElementById("video");
+const $=id=>document.getElementById(id);
+const promos=[
+ {kicker:"ELİS BİOKLİMATİK PERGOLA",title:"Dört mevsim açık hava konforu",copy:"Yaşam alanlarınıza estetik ve konfor katın. Bilgi: 0555 101 55 01"},
+ {kicker:"ELİS PERDE & TENTE",title:"Mekânınıza özel çözümler",copy:"Perde ve tente sistemleriyle yaşam alanınızı tamamlayın. Bilgi: 0555 101 55 01"},
+ {kicker:"BODRUM'A ÖZEL DUYURU",title:"Bodrum içi montaj dahil",copy:"Kampanya ve ürün bilgileri için 0555 101 55 01 numarasından iletişime geçin."}
+];
+function showToast(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3000)}
+function updateClock(){const d=new Date();$("clock").textContent=d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});$("dateText").textContent=d.toLocaleDateString("tr-TR",{day:"2-digit",month:"short"})}
+function rotatePromo(){const card=$("promoCard");card.classList.add("changing");setTimeout(()=>{promoIndex=(promoIndex+1)%promos.length;const p=promos[promoIndex];$("promoKicker").textContent=p.kicker;$("promoTitle").textContent=p.title;$("promoCopy").textContent=p.copy;card.classList.remove("changing")},350)}
+function safeText(value,fallback=""){return typeof value==="string"&&value.trim()?value.trim():fallback}
+function getDescription(item){return safeText(item.description||item.summary||item.details,"Bu program ELİS TV yayın akışında yer almaktadır. İyi seyirler.")}
+function updateInfo(){
+ if(!playlist.length)return;
+ const item=playlist[current],next=playlist[(current+1)%playlist.length];
+ $("currentTitle").textContent=item.name;
+ $("currentMeta").textContent="ELİS TV ana kanal • "+safeText(item.category,"TANITIM")+" • "+safeText(item.type,"MP4").toUpperCase();
+ $("currentDescription").textContent=getDescription(item);
+ $("nextTitle").textContent=playlist.length>1?next.name:"Yayın listesinin son programı";
+ $("nextMeta").textContent=playlist.length>1?"Sıradaki yayın • Otomatik geçiş":"Tek program etkin";
+ $("screenTitle").textContent=item.name;$("screenCount").textContent=(current+1)+" / "+playlist.length;
+ $("guideCount").textContent=playlist.length+" AKTİF PROGRAM";
+ renderGuide();
+}
+function renderGuide(){
+ const root=$("guideList"),overlay=$("overlayList");root.replaceChildren();overlay.replaceChildren();
+ playlist.forEach((item,i)=>{
+  const card=document.createElement("button");card.type="button";card.className="program"+(i===current?" active":"");
+  const num=document.createElement("div");num.className="number";num.textContent=(i===current?"ŞİMDİ • ":"PROGRAM ")+(i+1);
+  const name=document.createElement("div");name.className="name";name.textContent=item.name;
+  const kind=document.createElement("div");kind.className="kind";kind.textContent=safeText(item.category,"ELİS TV")+" • "+safeText(item.type,"MP4").toUpperCase();
+  const desc=document.createElement("div");desc.className="description";desc.textContent=getDescription(item);
+  card.append(num,name,kind,desc);card.onclick=()=>selectProgram(i);root.append(card);
+  const row=document.createElement("div");row.className="overlay-item"+(i===current?" current":"");row.tabIndex=0;row.setAttribute("role","button");
+  const idx=document.createElement("div");idx.className="idx";idx.textContent=String(i+1).padStart(2,"0");
+  const wrap=document.createElement("div");const title=document.createElement("div");title.className="desc";title.textContent=item.name;
+  const type=document.createElement("div");type.className="type";type.textContent=safeText(item.category,"ELİS TV")+" • "+safeText(item.type,"MP4").toUpperCase()+(i===current?" • ŞİMDİ YAYINDA":"");
+  const summary=document.createElement("div");summary.className="summary";summary.textContent=getDescription(item);
+  wrap.append(title,type,summary);row.append(idx,wrap);row.onclick=()=>selectProgram(i);
+  row.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectProgram(i)}};
+  overlay.append(row);
+ });
+}
+function destroyHls(){if(hls){hls.destroy();hls=null}}
+function runTransition(){const t=$("transition");t.classList.remove("run");void t.offsetWidth;t.classList.add("run")}
+function selectProgram(index){current=index;closeGuide();playCurrent()}
+function nextVideo(){if(changing||!playlist.length)return;current=(current+1)%playlist.length;playCurrent()}
+function previousVideo(){if(!playlist.length)return;current=(current-1+playlist.length)%playlist.length;playCurrent()}
+function playCurrentFromStart(){if(!playlist.length)return;try{video.currentTime=0}catch(e){};if(video.paused)video.play().catch(()=>showToast("Oynatmak için OYNAT düğmesine basın."))}
+function playCurrent(){if(!playlist.length)return;changing=true;runTransition();destroyHls();video.pause();video.removeAttribute("src");video.load();const item=playlist[current];updateInfo();showToast("Yükleniyor: "+item.name);const url=item.url;if((safeText(item.type).toLowerCase()==="hls")||/\.m3u8(?:$|\?)/i.test(url)){if(video.canPlayType("application/vnd.apple.mpegurl")){video.src=url;video.load();changing=false;video.play().catch(()=>showToast("Oynatmak için OYNAT düğmesine basın."))}else if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true});hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>{changing=false;video.play().catch(()=>showToast("Oynatmak için OYNAT düğmesine basın."))});hls.on(Hls.Events.ERROR,(event,data)=>{if(data.fatal){changing=false;showToast("HLS yayın hatası. Sonraki programı deneyin.")}})}else{changing=false;showToast("Bu cihaz HLS biçimini desteklemiyor.")}}else{video.src=url;video.load();changing=false;video.play().catch(()=>showToast("Oynatmak için OYNAT düğmesine basın."))}}
+function toggleSound(){video.muted=!video.muted;$("soundButton").textContent=video.muted?"SESİ AÇ":"SESİ KAPAT";if(video.paused)video.play().catch(()=>{});showToast(video.muted?"Ses kapatıldı":"Ses açıldı")}
+function togglePlay(){if(!playlist.length)return;if(video.paused)video.play().catch(()=>showToast("Oynatma başlatılamadı."));else video.pause()}
+function toggleFullscreen(){const target=$(".player-card");if(document.fullscreenElement){document.exitFullscreen?.().catch?.(()=>{})}else if(target.requestFullscreen){target.requestFullscreen().catch(()=>showToast("Tam ekran bu cihazda kullanılamıyor."))}else if(video.webkitEnterFullscreen){video.webkitEnterFullscreen()}else{showToast("Bu tarayıcı tam ekranı desteklemiyor.")}}
+function openGuide(){$("guideOverlay").classList.add("open");$("guideOverlay").setAttribute("aria-hidden","false");$("overlayList").querySelector(".overlay-item")?.focus()}
+function closeGuide(){$("guideOverlay").classList.remove("open");$("guideOverlay").setAttribute("aria-hidden","true")}
+function startChannel(){$("intro").classList.add("hidden");if(!playlist.length){showToast("Yayın listesi henüz yüklenmedi.");return}if(video.paused)video.play().catch(()=>showToast("Oynatmak için OYNAT düğmesine basın."))}
+async function loadPlaylist(){
+ try{
+  const response=await fetch("./playlist.json?v="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  if(!data||!Array.isArray(data.videos))throw new Error("playlist.json içinde videos listesi bulunamadı.");
+  playlist=data.videos.filter(item=>item&&item.enabled!==false&&typeof item.name==="string"&&typeof item.url==="string"&&item.url.trim());
+  if(!playlist.length){$("currentTitle").textContent="Aktif program bulunamadı";$("nextTitle").textContent="Yayın listesi boş";$("guideList").textContent="Yayın listesinde aktif video yok.";showToast("Yayın listesinde aktif video yok.");return}
+  current=0;updateInfo();playCurrent();
+ }catch(error){$("currentTitle").textContent="Yayın listesi yüklenemedi";$("currentMeta").textContent=error.message;$("guideList").textContent="playlist.json dosyasını kontrol edin.";showToast("Yayın listesi yüklenemedi: "+error.message)}
+}
+video.addEventListener("playing",()=>{$("playButton").textContent="Ⅱ DURAKLAT"});
+video.addEventListener("pause",()=>{$("playButton").textContent="▶ OYNAT"});
+video.addEventListener("ended",nextVideo);
+video.addEventListener("error",()=>{if(!changing)showToast("Video oynatma hatası: "+(video.error?video.error.code:"bilinmeyen"))});
+document.addEventListener("keydown",e=>{
+ const tag=(document.activeElement&&document.activeElement.tagName||"").toLowerCase();
+ if(tag==="input"||tag==="textarea")return;
+ if(e.key==="Escape"){closeGuide();return}
+ if($("guideOverlay").classList.contains("open")){
+  const rows=[...$("overlayList").querySelectorAll(".overlay-item")],idx=rows.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"){e.preventDefault();rows[Math.min(rows.length-1,idx+1)]?.focus()}
+  if(e.key==="ArrowUp"){e.preventDefault();rows[Math.max(0,idx-1)]?.focus()}
+  if(e.key==="Enter"&&document.activeElement?.classList.contains("overlay-item"))document.activeElement.click();
+  return;
+ }
+ if(e.key==="ArrowRight"){e.preventDefault();if(video.duration)video.currentTime=Math.min(video.duration,video.currentTime+10)}
+ else if(e.key==="ArrowLeft"){e.preventDefault();if(video.duration)video.currentTime=Math.max(0,video.currentTime-10)}
+ else if(e.key==="ArrowUp"){e.preventDefault();previousVideo()}
+ else if(e.key==="ArrowDown"){e.preventDefault();nextVideo()}
+ else if(e.key===" "||e.key==="Enter"){if(tag!=="button"){e.preventDefault();togglePlay()}}
+ else if(e.key.toLowerCase()==="m")toggleSound();
+ else if(e.key.toLowerCase()==="f")toggleFullscreen();
+ else if(e.key.toLowerCase()==="g")openGuide();
+});
+updateClock();setInterval(updateClock,1000);
+setInterval(rotatePromo,7000);
+loadPlaylist();
+</script>
+</body>
+</html>
