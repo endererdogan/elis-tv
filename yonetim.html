@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>ELİS TV Yönetim Merkezi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 12px;background:linear-gradient(120deg,#171717,#4b1010);border-bottom:3px solid #d6ad36}
+h1{margin:0;color:#f1cf55;letter-spacing:3px}
+main{max-width:650px;margin:auto;padding:18px}
+.card{background:#202020;border:1px solid #444;border-radius:12px;padding:18px;margin-bottom:15px}
+button{display:block;width:100%;padding:15px;margin-top:12px;border:0;border-radius:7px;background:#d6ad36;color:#171717;font-weight:bold;font-size:15px}
+.secondary{background:#333;color:white}
+p{color:#ccc;line-height:1.6;font-size:14px}
+small{color:#aaa}
+a{color:#f1cf55}
+</style>
+</head>
+<body>
+<header>
+<h1>ELİS TV</h1>
+<p>YÖNETİM MERKEZİ</p>
+<small>GitHub hesabı üzerinden güvenli yönetim</small>
+</header>
+<main>
+<div class="card">
+<h3>Yayın Yönetimi</h3>
+<p>GitHub hesabınla giriş yaparak yayın listeni düzenle.</p>
+<button onclick="openGitHub('https://github.com/endererdogan/elis-tv/edit/main/playlist.json')">
+YAYIN LİSTESİNİ YÖNET
+</button>
+</div>
+
+<div class="card">
+<h3>Video Arşivi</h3>
+<p>Yeni reklam videolarını GitHub deposuna yükle.</p>
+<button onclick="openGitHub('https://github.com/endererdogan/elis-tv/upload/main')">
+YENİ VİDEO YÜKLE
+</button>
+</div>
+
+<div class="card">
+<h3>Yayın Ekranı</h3>
+<p>İzleyicilerin gördüğü ELİS TV yayın sayfasını aç.</p>
+<button class="secondary" onclick="openGitHub('https://endererdogan.github.io/elis-tv/yayin.html')">
+ELİS TV'Yİ AÇ
+</button>
+</div>
+
+<div class="card">
+<h3>GitHub Deposu</h3>
+<p>Dosyaları, yayın geçmişini ve değişiklikleri görüntüle.</p>
+<button class="secondary" onclick="openGitHub('https://github.com/endererdogan/elis-tv')">
+GITHUB DEPOSUNU AÇ
+</button>
+</div>
+
+<div class="card">
+<p><b>Güvenlik:</b> GitHub şifren bu sayfaya kaydedilmez. Giriş ve dosya değişiklikleri GitHub'ın kendi ekranlarında yapılır.</p>
+</div>
+</main>
+<script>
+function openGitHub(url){
+  window.location.href=url;
+}
+</script>
+</body>
+</html>
