@@ -105,6 +105,14 @@
       "category": "Tanıtım",
       "description": "",
       "enabled": true
+    },
+    {
+      "name": "Dikkat çekiyoruz",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1797012604631-4bd98865-1000262377.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
     }
   ]
 }
