@@ -81,6 +81,14 @@
       "category": "Tanıtım",
       "description": "",
       "enabled": true
+    },
+    {
+      "name": "Şaşkınlıkla izlediler",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1797012410943-1f548a35-1000262420.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
     }
   ]
 }
