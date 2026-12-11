@@ -65,6 +65,14 @@
       "category": "Tanıtım",
       "description": "",
       "enabled": true
+    },
+    {
+      "name": "Sinema",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1797012312453-0495bd88-1000262407.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
     }
   ]
 }
