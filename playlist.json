@@ -89,6 +89,14 @@
       "category": "Tanıtım",
       "description": "",
       "enabled": true
+    },
+    {
+      "name": "Ana cadde reklam",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1797012494851-421ef870-1000262375.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
     }
   ]
 }
