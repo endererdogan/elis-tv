@@ -73,6 +73,14 @@
       "category": "Tanıtım",
       "description": "",
       "enabled": true
+    },
+    {
+      "name": "Ev ortamı",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1797012357333-5a57189b-1000262406.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
     }
   ]
 }
