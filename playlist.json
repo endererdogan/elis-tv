@@ -22,7 +22,7 @@
       "name": "ELİS Bioklimatik Pergola Tanıtım",
       "url": "./YouCut_20261203_161109447.mp4",
       "type": "mp4",
-      "enabled": true,
+      "enabled": false,
       "category": "Bodrum uygulamamız",
       "description": "Kış bahçesi"
     },
@@ -32,7 +32,7 @@
       "type": "mp4",
       "category": "Tanıtım",
       "description": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "Kredi kartına 3 taksit Kampanyası",
@@ -56,7 +56,7 @@
       "type": "mp4",
       "category": "Tanıtım",
       "description": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "Montaj aşaması",
@@ -64,7 +64,7 @@
       "type": "mp4",
       "category": "Tanıtım",
       "description": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "Sinema",
@@ -72,7 +72,7 @@
       "type": "mp4",
       "category": "Tanıtım",
       "description": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "Ev ortamı",
@@ -80,7 +80,7 @@
       "type": "mp4",
       "category": "Tanıtım",
       "description": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "Şaşkınlıkla izlediler",
@@ -88,7 +88,7 @@
       "type": "mp4",
       "category": "Tanıtım",
       "description": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "Ana cadde reklam",
@@ -96,7 +96,7 @@
       "type": "mp4",
       "category": "Tanıtım",
       "description": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "Stad atmosferi",
@@ -104,7 +104,7 @@
       "type": "mp4",
       "category": "Tanıtım",
       "description": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "Dikkat çekiyoruz",
@@ -112,7 +112,7 @@
       "type": "mp4",
       "category": "Tanıtım",
       "description": "",
-      "enabled": true
+      "enabled": false
     }
   ]
 }
