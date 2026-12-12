@@ -8,7 +8,15 @@
       "type": "mp4",
       "enabled": true,
       "category": "Spor",
-      "description": "Yağmur dışarıda\nElis ile maç keyfi içerde yaşanır"
+      "description": "Yağmur dışarıda\nElis Bioklimatik Pergola ile maç keyfi içerde yaşanır"
+    },
+    {
+      "name": "Elis Bioklimatik Pergola perde ve tente",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1797065255792-aec768d3-1000263145.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
     },
     {
       "name": "Mutluluk elisle başlar",
@@ -75,6 +83,14 @@
       "enabled": false
     },
     {
+      "name": "Elis Bioklimatik Pergola perde ve tente",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1797065413933-cfcc59a1-1000263151.mp4",
+      "type": "mp4",
+      "category": "Tanıtım",
+      "description": "",
+      "enabled": true
+    },
+    {
       "name": "Ev ortamı",
       "url": "https://endererdogan.github.io/elis-tv/videos/1797012357333-5a57189b-1000262406.mp4",
       "type": "mp4",
@@ -116,15 +132,7 @@
     },
     {
       "name": "Elis Bioklimatik Pergola perde ve tente",
-      "url": "https://endererdogan.github.io/elis-tv/videos/1797065255792-aec768d3-1000263145.mp4",
-      "type": "mp4",
-      "category": "Tanıtım",
-      "description": "",
-      "enabled": true
-    },
-    {
-      "name": "Elis Bioklimatik Pergola perde ve tente",
-      "url": "https://endererdogan.github.io/elis-tv/videos/1797065413933-cfcc59a1-1000263151.mp4",
+      "url": "https://endererdogan.github.io/elis-tv/videos/1797065612640-77467179-1000263150.mp4",
       "type": "mp4",
       "category": "Tanıtım",
       "description": "",
